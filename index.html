@@ -53,7 +53,7 @@ input[type=text],select,textarea{width:100%;max-width:100%;min-height:44px;font-
 textarea.logbox{min-height:120px;font-size:15px}
 .section-label{font-size:18px;line-height:1.4;margin:4px 0 0;padding:0}
 .map-frame{height:240px;border-radius:var(--radius);background:#f4f4f5}
-#map,#afterMap,#summaryMap{height:240px;width:100%;background:#f4f4f5}
+#map,#afterMap,#summaryMap,#courseMap{height:240px;width:100%;background:#f4f4f5}
 .leaflet-container,.leaflet-container *{box-sizing:content-box}
 .leaflet-container img{max-width:none!important;max-height:none!important}
 .leaflet-bar a{width:36px;height:36px;line-height:36px}
@@ -99,6 +99,11 @@ a{color:#1a4fbf}
 .mk.cake{background:#b45309}
 .mk.walk{background:#1e3a8a}
 .route-note{margin:8px 0 0;font-size:13px;line-height:1.45;color:#3f3f46}
+.slotbar{display:flex;flex-wrap:wrap;gap:8px}
+.slotbar button{min-height:44px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;color:#1a1a1a;padding:8px 12px;font-size:15px;font-weight:700}
+.slotbar button.on{background:#15803d;color:#fff;border-color:#15803d}
+.modebar{display:flex;gap:8px}
+.modebar button{flex:1;min-height:44px}
 .leaflet-popup-content{margin:10px 12px;font-size:14px;line-height:1.4;color:#1a1a1a}
 .leaflet-popup-content b{font-size:15px}
 .place.visited{opacity:.5;filter:grayscale(.85)}
@@ -217,15 +222,34 @@ details.more summary{min-height:44px;display:flex;align-items:center;font-size:1
 <p class="map-attr">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> France</p>
 <div class="legend" data-legend></div>
 <p id="afterRoute" class="route-note"></p>
+<div class="modebar">
+<button type="button" class="ghost" id="jumpWalk">산책</button>
+<button type="button" class="ghost" id="jumpAct">간단 액티비티</button>
+</div>
 </div>
 <div id="afterList"></div>
 </section>
 <section id="step-course" hidden>
 <div class="card">
 <h2>코스</h2>
+<div class="modebar" id="planMode">
+<button type="button" data-plan="walk">산책</button>
+<button type="button" data-plan="activity">간단 액티비티</button>
+</div>
+<label for="planDate">날짜</label>
+<input type="date" id="planDate">
+<div class="slotbar" id="slotChoices" role="group" aria-label="시간대"></div>
 <p id="rainBanner" class="warn" hidden></p>
 <p id="sunNote" class="note"></p>
+<p id="parkNote" class="note"></p>
 <p id="weatherMsg" class="note" role="status"></p>
+<div id="courseMapBlock" hidden>
+<div class="map-frame"><div id="courseMap" role="application" aria-label="산책과 액티비티 지도"></div></div>
+<p id="courseMapMsg" class="note" hidden>지도 타일을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>
+<p class="map-attr">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> France</p>
+<div class="legend" data-legend></div>
+<p id="courseRoute" class="route-note"></p>
+</div>
 </div>
 <div id="courseList" class="list"></div>
 </section>
@@ -257,7 +281,8 @@ const FOOD_LABEL={han:"한식",jp:"일식",cn:"중식",west:"양식",snack:"분�
 const FOOD_ORDER=["han","jp","cn","west","snack","meat","noodle","fast","other"];
 const GEOERR={1:"위치 권한이 거부됐어요. 주소창 왼쪽 자물쇠(ⓘ) → 권한 → 위치를 '허용'으로 바꾸거나, 아래에 주소를 입력하세요. 출발지는 누리꿈스퀘어로 둡니다.",2:"현재 위치를 확인할 수 없어요(GPS/네트워크 위치 꺼짐). 휴대폰 설정에서 '위치'를 켜거나 주소를 입력하세요. 출발지는 누리꿈스퀘어로 둡니다.",3:"위치 확인 시간이 초과됐어요. 실내라면 잠시 후 다시 시도하거나 주소를 입력하세요. 출발지는 누리꿈스퀘어로 둡니다."};
 const SOLO=new Set(["분식/김밥","면/라면","덮밥/돈가스","버거/샌드위치","초밥","한그릇/백반","패스트푸드","간편식"]);
-const state={party:null,step:"party",origin:null,hall:"any",foods:[],rest:null,after:null,course:null,focusRest:"",focusAfter:"",rainy:false,weatherMsg:"",forceOutdoor:false,sangam:null,osmR:null};
+const state={party:null,step:"party",origin:null,hall:"any",foods:[],rest:null,after:null,course:null,focusRest:"",focusAfter:"",planMode:"walk",planSlot:"",planDate:"",rainy:false,weatherMsg:"",forceOutdoor:false,sangam:null,osmR:null};
+let PLAN=null;
 let SANGAM;
 const maps={};
 let foodAll=[],afterAll=[];
@@ -610,7 +635,7 @@ async function footLeg(a,b){
  routeCache.set(key,leg);
  return leg;
 }
-function routeNote(id){return document.getElementById(id==="map"?"mapRoute":id==="afterMap"?"afterRoute":"summaryRoute")}
+function routeNote(id){return document.getElementById({map:"mapRoute",afterMap:"afterRoute",courseMap:"courseRoute",summaryMap:"summaryRoute"}[id]||"summaryRoute")}
 const ROUTE_COLORS=["#1d4ed8","#15803d","#b45309"];
 function clearRoutes(id){
  const rec=maps[id];
@@ -1072,6 +1097,175 @@ document.getElementById("importBtn").onclick=()=>{
   renderLog();
  }catch(e){document.getElementById("transferMsg").textContent="JSON을 읽지 못했어요.";}
 };
+const SLOT_RANGE={점심:[11*60,14*60],오후:[14*60,17*60],저녁:[17*60,20*60],밤:[20*60,23*60]};
+function ensurePlan(){
+ if(!state.planDate)state.planDate=kstDateKey();
+ if(!state.planSlot){
+  const m=kstParts().minutes;
+  state.planSlot=m<11*60?"점심":m<14*60?"점심":m<17*60?"오후":m<20*60?"저녁":"밤";
+ }
+}
+function planDay(dateStr){
+ const d=new Date(dateStr+"T12:00:00+09:00");
+ return d.getUTCDay();
+}
+function closedOn(hours, day){
+ const h=hours||"";
+ if(/일\s*[·,／]\s*월\s*휴관/.test(h)&&(day===0||day===1))return true;
+ if(/토\s*[·,／]\s*일[^.\n]{0,8}휴관/.test(h)&&(day===0||day===6))return true;
+ if(/월요일?\s*휴관/.test(h)&&day===1)return true;
+ if(/일요일?\s*휴관/.test(h)&&day===0)return true;
+ if(/화\s*[~～\-]\s*토/.test(h)&&(day===0||day===1))return true;
+ if(/화\s*[~～\-]\s*일/.test(h)&&day===1)return true;
+ if(/평일/.test(h)&&/휴관|휴무/.test(h)&&(day===0||day===6))return true;
+ return false;
+}
+function hoursOverlapSlot(text, slot){
+ const range=SLOT_RANGE[slot];
+ if(!range)return true;
+ const spans=[...String(text||"").matchAll(/(\d{1,2}):(\d{2})\s*[~～\-]\s*(\d{1,2}):(\d{2})/g)].map(m=>[+m[1]*60+(+m[2]), +m[3]*60+(+m[4])]);
+ if(spans.length)return spans.some(s=>s[0]<range[1]&&range[0]<s[1]);
+ const points=[...String(text||"").matchAll(/(\d{1,2}):(\d{2})/g)].map(m=>+m[1]*60+(+m[2]));
+ if(!points.length)return true;
+ return points.some(t=>t>=range[0]&&t<range[1]);
+}
+function eventOnDate(e, date){
+ if(Array.isArray(e.specificDates)&&e.specificDates.length)return e.specificDates.includes(date);
+ return date>=e.startDate&&date<=e.endDate;
+}
+function applyPlanTags(){
+ if(!PLAN)return;
+ for(const t of PLAN.tagsForExisting||[]){
+  const route=(SANGAM.routes||[]).find(r=>t.target===r.id||t.target.endsWith(r.name)||t.target.includes(r.name));
+  if(route){route.timeOfDay=t.timeOfDay;route.planIndoor=t.indoor;if(t.note)route.planNote=t.note}
+  const place=(SANGAM.places||[]).find(p=>t.target===p.name||t.target.includes(p.name));
+  if(place){place.timeOfDay=t.timeOfDay;if(t.note)place.planNote=t.note}
+ }
+ const sun=PLAN.sunset&&PLAN.sunset.seoul;
+ if(sun)Object.assign(SANGAM.sunset, sun);
+}
+function paintPlanControls(){
+ ensurePlan();
+ const box=document.getElementById("slotChoices");
+ const labels={점심:"점심",오후:"오후",저녁:"해질녘·저녁",밤:"밤"};
+ box.innerHTML=Object.keys(SLOT_RANGE).map(k=>`<button type="button" data-slot="${k}" class="${state.planSlot===k?"on":""}">${labels[k]}</button>`).join("");
+ box.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{state.planSlot=b.dataset.slot;renderCourse()});
+ const dateEl=document.getElementById("planDate");
+ if(dateEl.value!==state.planDate)dateEl.value=state.planDate;
+ document.querySelectorAll("#planMode button").forEach(b=>{
+  b.className=state.planMode===b.dataset.plan?"act":"ghost";
+  b.onclick=()=>{state.planMode=b.dataset.plan;renderCourse()};
+ });
+}
+function darkNow(){
+ ensurePlan();
+ return afterSunset()||state.planSlot==="저녁"||state.planSlot==="밤";
+}
+function parkCaveat(name){
+ return /하늘공원|노을공원|평화의공원/.test(name||"");
+}
+function sourceLine(urls){
+ const list=Array.isArray(urls)?urls:[urls].filter(Boolean);
+ if(!list.length)return "";
+ return `<p><a href="${esc(list[0])}" target="_blank" rel="noopener">출처</a></p>`;
+}
+function legacyRoutes(){
+ const rainy=state.rainy&&!state.forceOutdoor;
+ return (SANGAM.routes||[]).filter(r=>{
+  if(!r.partySizes.includes(state.party))return false;
+  if(rainy?!r.rainy:r.rainy)return false;
+  if(r.timeOfDay&&!r.timeOfDay.includes(state.planSlot))return false;
+  return true;
+ });
+}
+function planWalks(){
+ if(state.rainy&&!state.forceOutdoor)return [];
+ const slot=state.planSlot;
+ const dark=darkNow();
+ let list=(PLAN&&PLAN.walkCourses||[]).filter(c=>!c.timeOfDay||c.timeOfDay.includes(slot));
+ if(slot==="밤")list=list.filter(c=>!c.unsafeOrClosedAfterDark);
+ list.sort((a,b)=>((a.unsafeOrClosedAfterDark&&dark)?1:0)-((b.unsafeOrClosedAfterDark&&dark)?1:0));
+ return list;
+}
+function planActivities(){
+ const day=planDay(state.planDate);
+ const rainy=state.rainy&&!state.forceOutdoor;
+ return (PLAN&&PLAN.activities||[]).filter(a=>{
+  if(a.partySizes&&!a.partySizes.includes(state.party))return false;
+  if(a.timeOfDay&&!a.timeOfDay.includes(state.planSlot))return false;
+  return true;
+ }).map(a=>({...a,closed:closedOn(a.hours,day),unverified:/확인 필요/.test(a.hours||"")})).sort((a,b)=>{
+  if(a.closed!==b.closed)return a.closed?1:-1;
+  if(rainy&&a.indoor!==b.indoor)return a.indoor? -1:1;
+  return (a.walkMinEstimate||99)-(b.walkMinEstimate||99);
+ });
+}
+function matchingEvents(){
+ const date=state.planDate;
+ const day=planDay(date);
+ const out=[]; const crowds=[];
+ for(const e of (PLAN&&PLAN.events)||[]){
+  if(!eventOnDate(e,date))continue;
+  if(closedOn(e.dailyHours, day))continue;
+  if(e.category==="race"){crowds.push(e);continue}
+  if(!hoursOverlapSlot(e.dailyHours, state.planSlot))continue;
+  out.push(e);
+ }
+ return {out,crowds};
+}
+function eventCard(e){
+ const far=(e.distanceKmStraight||0)>2;
+ const price=e.price&&!/언급 없음|가격 정보 없음/.test(e.price)?`<p class="note">${esc(e.price)}</p>`:"";
+ return `<article class="card" data-event="${esc(e.id)}"><h3>${esc(e.name)}</h3><p class="meta">${esc(e.venue||"")} · 도보 약 ${e.walkMinEstimate||"-"}분 <span class="badge est">추정</span>${far?` <span class="badge closed">2km 밖</span>`:""}</p><p class="note">${esc(e.startDate)}~${esc(e.endDate)}</p><p class="note">${esc(e.dailyHours||"")}</p>${price}<p class="note">${esc(e.notes||"")}</p>${sourceLine(e.sourceUrl)}</article>`;
+}
+function walkCard(c){
+ const dark=darkNow()&&c.unsafeOrClosedAfterDark;
+ const long=c.longCourse?`<span class="badge est">40분+</span>`:"";
+ const warn=dark?`<p class="badge closed">어두워진 뒤 비추천</p>`:"";
+ const park=parkCaveat(c.name)?`<p class="note">일찍 닫는 경우가 있어 확인 필요, 18:30 전 하산 권장(추정). 02-300-5501</p>`:"";
+ const mins=c.minutes||c.walkMinutes||"-";
+ return `<article class="card" data-walk="${esc(c.id)}"><h3>${esc(c.name)}</h3><p class="meta">약 ${mins}분 <span class="badge est">추정</span> ${long}</p><p class="note">${(c.timeOfDay||[]).map(esc).join(" · ")}</p>${warn}${park}<p class="note">${esc(c.notes||c.minutesNote||"")}</p>${sourceLine(c.sourceUrls)}<button type="button" class="ghost map-btn">지도</button><button type="button" class="act pick">이 코스로</button></article>`;
+}
+function legacyCard(r){
+ const dark=darkNow()&&parkCaveat(r.name);
+ const late=dark?`<p class="badge closed">어두워진 뒤 비추천</p>`:"";
+ const park=parkCaveat(r.name)?`<p class="note">일찍 닫는 경우가 있어 확인 필요, 18:30 전 하산 권장(추정). 02-300-5501</p>`:"";
+ return `<article class="card" data-course="${esc(r.id)}"><h3>${esc(r.name)}</h3><p class="meta">${r.distanceKm}km · 약 ${r.durationMin}분 <span class="badge est">추정</span></p><p class="note">${esc(r.bestTime||"")}</p><p class="note">${(r.stops||[]).map(esc).join(" → ")}</p>${late}${park}<p class="note">${esc(r.planNote||r.notes||"")}</p>${sourceLine(r.sourceUrl)}<button type="button" class="act pick">이 코스로</button></article>`;
+}
+function activityCard(a){
+ const far=(a.distanceKmStraight||0)>2?`<span class="badge closed">2km 밖</span>`:"";
+ const closed=a.closed?`<p class="badge closed">오늘 휴관</p>`:"";
+ const hours=a.unverified?"영업시간 확인 필요":(a.hours||"");
+ const rain=state.rainy&&!a.indoor?`<p class="note">실외 · 비에 불리</p>`:"";
+ const est=a.partySizesEstimated?`<span class="badge est">인원 추정</span>`:"";
+ const price=a.price?`<p class="note">${esc(a.price)}</p>`:"";
+ return `<article class="card" data-act="${esc(a.id)}"><h3>${esc(a.name)}</h3><p class="meta">${esc(a.category||"")} · 도보 약 ${a.walkMinEstimate||"-"}분 <span class="badge est">추정</span> ${far} ${est}</p><p class="note">${esc(hours)}</p>${closed}${rain}${price}<p class="note">${esc(a.notes||"")}</p>${sourceLine(a.sourceUrl)}<button type="button" class="ghost map-btn">지도</button>${a.closed?"":`<button type="button" class="act pick">이 액티비티로</button>`}</article>`;
+}
+function showCourseMap(){
+ const block=document.getElementById("courseMapBlock");
+ if(block)block.hidden=false;
+}
+function drawWalkLine(course){
+ showCourseMap();
+ const last=state.after||state.rest||state.origin;
+ const wps=(course.waypoints||[]).filter(w=>Number.isFinite(+w.lat)&&Number.isFinite(+w.lng));
+ const seq=[{lat:+last.lat,lng:+last.lng,name:last.name}].concat(wps.map(w=>({lat:+w.lat,lng:+w.lng,name:w.name})));
+ const compact=[];
+ for(const p of seq){
+  const prev=compact[compact.length-1];
+  if(prev&&Math.abs(prev.lat-p.lat)<0.00002&&Math.abs(prev.lng-p.lng)<0.00002)continue;
+  compact.push(p);
+ }
+ const points=compact.map((p,i)=>({lat:p.lat,lng:p.lng,name:p.name,line:"추정",cls:i===0?"rest":"walk",kind:i===0?"eat":"walk",num:i+1,key:"wp"+i}));
+ const legs=[];
+ for(let i=0;i<compact.length-1;i++)legs.push({a:compact[i],b:compact[i+1],label:`${i+1} ${compact[i].name}→${compact[i+1].name}`});
+ drawMap("courseMap", [], {skipOrigin:true, points, routes:legs});
+}
+function drawActivityLine(a){
+ showCourseMap();
+ const act={lat:+a.lat,lng:+a.lng,name:a.name};
+ drawMap("courseMap", [], {skipOrigin:false, chosen:state.rest, points:[{lat:act.lat,lng:act.lng,name:act.name,line:"추정",cls:"walk",kind:"walk",num:2,key:"act"}], routes:[{a:state.origin,b:state.rest,label:"출발→식당"},{a:state.rest,b:act,label:"식당→액티비티"}]});
+}
 function courseItems(){
  const rainy=state.rainy&&!state.forceOutdoor;
  let routes=SANGAM.routes.filter(r=>r.partySizes.includes(state.party)&&(rainy?r.rainy:!r.rainy));
@@ -1106,9 +1300,14 @@ async function loadWeather(){
   state.weatherMsg="날씨를 불러오지 못했어요. 야외 코스를 보여 줍니다.";
  }
 }
+let courseSeq=0;
 async function renderCourse(){
+ const seq=++courseSeq;
+ ensurePlan();
+ paintPlanControls();
  document.getElementById("weatherMsg").textContent="날씨 확인 중…";
  await loadWeather();
+ if(seq!==courseSeq)return;
  document.getElementById("weatherMsg").textContent=state.weatherMsg;
  const banner=document.getElementById("rainBanner");
  if(state.rainy){
@@ -1117,52 +1316,82 @@ async function renderCourse(){
   document.getElementById("rainToggle").onclick=()=>{state.forceOutdoor=!state.forceOutdoor;renderCourse()};
  }else banner.hidden=true;
  const sun=document.getElementById("sunNote");
- sun.textContent=!state.rainy&&afterSunset()?"해 진 뒤라 하늘공원 코스는 뒤로 뺐어요. 야간에는 DMC 야경, 평화의공원, 불광천을 먼저 둡니다.":"";
+ sun.textContent=!state.rainy&&afterSunset()?"해 진 뒤라 하늘·평화의공원은 비추천이에요. 야간에는 야경·불광천을 먼저 둡니다.":"";
+ document.getElementById("parkNote").textContent=PLAN&&PLAN.parkHoursRule?"하늘·노을공원은 일찍 닫는 경우가 있어 확인 필요, 18:30 전 하산 권장(추정). 02-300-5501":"";
  if(!nearNuri()){
   document.getElementById("courseList").innerHTML=`<div class="card">산책·액티비티 코스는 상암 조사 자료라, 누리꿈스퀘어에서 1.5km 넘으면 보여 주지 않습니다.</div>`;
   return;
  }
- const {routes,extras}=courseItems();
- const routeHtml=routes.map(r=>{
-  const late=r.id==="R3"&&afterSunset();
-  return `<article class="card" data-course="${esc(r.id)}"><h3>${esc(r.name)}</h3><p class="meta">${r.distanceKm}km · 약 ${r.durationMin}분 <span class="badge est">추정</span></p><p class="note">${esc(r.bestTime||"")}</p><p class="note">${(r.stops||[]).map(esc).join(" → ")}</p>${late?`<p class="badge closed">저녁에는 하늘공원을 뒤로 뺐어요</p>`:""}<p class="note">${esc(r.notes||"")}</p><p><a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">출처</a></p><button type="button" class="act pick">이 코스로</button></article>`;
- }).join("");
- const extraHtml=extras.map(p=>{
-  const d=distOf(p,state.rest||state.origin);
-  const item={...p,d,src:"sangam"};
-  return placeCard(item,"이 코스로");
- }).join("");
  const box=document.getElementById("courseList");
- box.innerHTML=(routeHtml||"")+extraHtml||`<div class="card">이 인원의 코스가 없어요.</div>`;
- const routeBtns=[...box.querySelectorAll("[data-course] .pick")];
- routeBtns.forEach((b,i)=>b.onclick=()=>{state.course={...routes[i],kind:"route"};go("summary")});
- const extraBtns=[...box.querySelectorAll(".place .pick")];
- extraBtns.forEach((b,i)=>b.onclick=()=>{state.course={...extras[i],kind:"place"};go("summary")});
+ if(state.planMode==="activity"){
+  const acts=planActivities();
+  box.innerHTML=(acts.length?`<h2 class="section-label">간단 액티비티</h2>`+acts.map(activityCard).join(""):`<div class="card">이 시간·인원의 액티비티가 없어요.</div>`)+eventSection();
+  box.querySelectorAll("[data-act]").forEach(card=>{
+   const a=(PLAN.activities||[]).find(x=>x.id===card.dataset.act);
+   const mapBtn=card.querySelector(".map-btn");
+   if(mapBtn)mapBtn.onclick=()=>drawActivityLine(a);
+   const pick=card.querySelector(".pick");
+   if(pick)pick.onclick=()=>{state.after={...a,type:"activity",src:"plan",d:distOf(a,state.rest||state.origin)};state.course={...a,kind:"place"};go("summary")};
+  });
+  return;
+ }
+ const walks=planWalks();
+ const routes=legacyRoutes();
+ const walkHtml=walks.map(walkCard).join("");
+ const routeHtml=routes.map(legacyCard).join("");
+ box.innerHTML=(walkHtml||routeHtml?`<h2 class="section-label">산책</h2>`+walkHtml+routeHtml:`<div class="card">이 시간대 산책 코스가 없어요.</div>`)+eventSection();
+ box.querySelectorAll("[data-walk]").forEach(card=>{
+  const c=(PLAN.walkCourses||[]).find(x=>x.id===card.dataset.walk);
+  const mapBtn=card.querySelector(".map-btn");
+  if(mapBtn)mapBtn.onclick=()=>drawWalkLine(c);
+  card.querySelector(".pick").onclick=()=>{state.course={...c,kind:"walk"};if(!state.after)state.after=null;go("summary")};
+ });
+ box.querySelectorAll("[data-course] .pick").forEach((b,i)=>b.onclick=()=>{state.course={...routes[i],kind:"route"};go("summary")});
+}
+function eventSection(){
+ const {out,crowds}=matchingEvents();
+ const cards=out.length?out.map(eventCard).join(""):`<p class="note">이 날짜·시간대에 맞는 행사가 없어요.</p>`;
+ const notes=crowds.map(e=>`<p class="note">혼잡 안내: ${esc(e.name)} · ${esc(e.dailyHours||"")} · ${esc(e.startDate)}</p>`).join("");
+ return `<h2 class="section-label">오늘·이번 주 주변 행사</h2>`+cards+notes;
 }
 function renderSummary(){
  const rest=state.rest,after=state.after,course=state.course;
  const rw=rest?(rest.src==="osm"?walkMinFrom(rest.d):(hav(state.origin.lat,state.origin.lng,SANGAM.origin.lat,SANGAM.origin.lng)<200?rest.walkMin:walkMinFrom(distOf(rest,state.origin)))):"-";
- const aw=after?walkMinFrom(distOf(after,rest)):"-";
- const cw=course?(course.durationMin||course.walkMin||walkMinFrom(distOf(course,after||rest))):"-";
+ const aw=after?walkMinFrom(distOf(after,rest||state.origin)):"-";
+ const cw=course?(course.durationMin||course.minutes||course.walkMin||walkMinFrom(distOf(course,after||rest))):"-";
+ const afterName=after?after.name:"";
+ const sameStop=after&&course&&after.name===course.name;
  document.getElementById("summaryBody").innerHTML=`
   <p class="meta">${esc(PARTY_LABEL[state.party])} · 출발 ${esc(state.origin.name)}</p>
   <h3>식당</h3><p>${esc(rest.name)} · 출발지에서 도보 약 ${rw}분 <span class="badge est">추정</span></p>
-  <h3>식후</h3><p>${esc(after.name)} · 식당에서 도보 약 ${aw}분 <span class="badge est">추정</span></p>
+  ${after&&!sameStop?`<h3>식후</h3><p>${esc(afterName)} · 식당에서 도보 약 ${aw}분 <span class="badge est">추정</span></p>`:""}
   <h3>산책/액티비티</h3><p>${esc(course.name)} · 약 ${cw}분 <span class="badge est">추정</span></p>
-  <p class="note">식당 → 식후 → 산책 시작. ${esc(SANGAM.walkMinNote)}</p>`;
- const walk=course.kind==="place"&&Number.isFinite(+course.lat)?{lat:+course.lat,lng:+course.lng,name:course.name,line:`약 ${cw}분`}:{lat:state.origin.lat,lng:state.origin.lng,name:course.start||state.origin.name,line:`식후에서 도보 약 ${walkMinFrom(distOf(after,state.origin))}분`};
- const sameStart=Math.abs(walk.lat-state.origin.lat)<0.00002&&Math.abs(walk.lng-state.origin.lng)<0.00002;
- const points=[
-  {lat:rest.lat,lng:rest.lng,name:rest.name,line:`출발지에서 도보 약 ${rw}분`,cls:"rest",kind:"eat",num:1,key:"sum-rest"},
-  {lat:after.lat,lng:after.lng,name:after.name,line:`식당에서 도보 약 ${aw}분`,cls:"after",kind:after.type==="dessert"?"cake":"cafe",num:2,key:"sum-after"},
-  {lat:walk.lat,lng:walk.lng,name:walk.name,line:walk.line,cls:"walk",kind:"walk",num:3,key:"sum-walk"}
- ];
- const legs=[
-  {a:state.origin,b:rest,label:"출발→식당"},
-  {a:rest,b:after,label:"식당→식후"},
-  {a:after,b:walk,label:"식후→산책"}
- ];
- drawMap("summaryMap", [], {skipOrigin:!sameStart?false:true, points, routes:legs});
+  <p class="note">식당 → 식후 → 산책. ${esc(SANGAM.walkMinNote)}</p>`;
+ if(course.waypoints&&course.waypoints.length){
+  const last=after||rest;
+  const wps=course.waypoints.filter(w=>Number.isFinite(+w.lat));
+  const seq=[{lat:+last.lat,lng:+last.lng,name:last.name}].concat(wps.map(w=>({lat:+w.lat,lng:+w.lng,name:w.name})));
+  const compact=[];
+  for(const p of seq){const prev=compact[compact.length-1];if(prev&&Math.abs(prev.lat-p.lat)<0.00002&&Math.abs(prev.lng-p.lng)<0.00002)continue;compact.push(p)}
+  const points=compact.map((p,i)=>({lat:p.lat,lng:p.lng,name:p.name,line:"추정",cls:i===0?"rest":"walk",kind:i===0?"eat":"walk",num:i+1,key:"sw"+i}));
+  const legs=[];
+  for(let i=0;i<compact.length-1;i++)legs.push({a:compact[i],b:compact[i+1],label:`${i+1} ${compact[i].name}→${compact[i+1].name}`});
+  drawMap("summaryMap", [], {skipOrigin:true, points, routes:legs});
+ }else{
+  const walk=course.kind==="place"&&Number.isFinite(+course.lat)?{lat:+course.lat,lng:+course.lng,name:course.name,line:`약 ${cw}분`}:{lat:state.origin.lat,lng:state.origin.lng,name:course.start||state.origin.name,line:`식후에서 도보 약 ${after?walkMinFrom(distOf(after,state.origin)):"-"}분`};
+  const sameStart=Math.abs(walk.lat-state.origin.lat)<0.00002&&Math.abs(walk.lng-state.origin.lng)<0.00002;
+  const points=[
+   {lat:rest.lat,lng:rest.lng,name:rest.name,line:`출발지에서 도보 약 ${rw}분`,cls:"rest",kind:"eat",num:1,key:"sum-rest"}
+  ];
+  const legs=[{a:state.origin,b:rest,label:"출발→식당"}];
+  if(after){
+   points.push({lat:after.lat,lng:after.lng,name:after.name,line:`식당에서 도보 약 ${aw}분`,cls:"after",kind:after.type==="dessert"?"cake":"cafe",num:2,key:"sum-after"});
+   legs.push({a:rest,b:after,label:"식당→식후"});
+   points.push({lat:walk.lat,lng:walk.lng,name:walk.name,line:walk.line,cls:"walk",kind:"walk",num:3,key:"sum-walk"});
+   legs.push({a:after,b:walk,label:"식후→산책"});
+  }
+  drawMap("summaryMap", [], {skipOrigin:sameStart, points, routes:legs});
+ }
  const url=shareUrl();
  document.getElementById("shareUrl").value=url;
  history.replaceState(null,"",url);
@@ -1171,6 +1400,9 @@ function shareUrl(){
  const q=new URLSearchParams({party:state.party,lat:state.origin.lat,lng:state.origin.lng,oname:state.origin.name,rest:state.rest&&state.rest.name||"",after:state.after&&state.after.name||"",course:(state.course&&(state.course.id||state.course.name))||""});
  return location.origin+location.pathname+"#"+q.toString();
 }
+document.getElementById("planDate").onchange=()=>{state.planDate=document.getElementById("planDate").value||kstDateKey();if(state.step==="course")renderCourse()};
+document.getElementById("jumpWalk").onclick=()=>{state.planMode="walk";state.course=null;go("course")};
+document.getElementById("jumpAct").onclick=()=>{state.planMode="activity";state.course=null;go("course")};
 document.getElementById("copyLink").onclick=async()=>{
  const url=document.getElementById("shareUrl").value;
  let ok=false;
@@ -1200,6 +1432,8 @@ function restoreHash(){
 async function boot(){
  const r=await fetch("data/sangam.json");
  SANGAM=await r.json();
+ try{PLAN=await (await fetch("data/walk_events_activities_2026-11-29.json")).json()}catch(e){PLAN=null}
+ applyPlanTags();
  state.origin={...SANGAM.origin};
  paintOrigin();
  restoreHash();

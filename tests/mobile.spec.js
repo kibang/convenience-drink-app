@@ -453,6 +453,74 @@ test("누리꿈에서 시작하고, 옆 건물·MBC 식당까지 도보 선이 �
   expect(errors).toEqual([]);
 });
 
+test("시간대에 따라 산책·행사·액티비티가 달라진다", async ({ page }, testInfo) => {
+  test.setTimeout(90000);
+  const errors = watch(page);
+  await mockWeather(page, false);
+  await page.goto("/");
+  await chooseParty(page, "1명 (혼밥)");
+  await (await showCard(page, "#foodList", "#moreFood", "틈새라면")).getByRole("button", { name: "여기로 정하기" }).click();
+  await page.locator("#afterList .place").first().getByRole("button", { name: "식후로 정하기" }).click();
+  await expect(page.getByRole("heading", { name: "코스", exact: true })).toBeVisible();
+
+  await page.locator("#slotChoices").getByRole("button", { name: "점심" }).click();
+  await expect(page.locator("#courseList")).toContainText("DMC 점심");
+  await expect(page.locator("#courseList")).toContainText("DMC 야경");
+  await expect(page.locator("#courseList")).not.toContainText("불광천 야간");
+  await noOverflow(page);
+  if (testInfo.project.name === "phone") {
+    await page.locator("#courseList").getByRole("heading", { name: "DMC 점심 15분 한 바퀴" }).evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.screenshot({ path: `${ART}/phone_walk_slots.png` });
+  }
+  const lunch = page.locator("#courseList [data-walk]", { hasText: "DMC 점심" });
+  await lunch.getByRole("button", { name: "지도" }).click();
+  await expect(page.locator("#courseRoute")).toContainText("분");
+  await expect(page.locator("#courseMap .num")).not.toHaveCount(0);
+
+  await page.locator("#slotChoices").getByRole("button", { name: "밤" }).click();
+  await expect(page.locator("#courseList")).toContainText("불광천");
+  await expect(page.locator("#courseList")).not.toContainText("하늘공원 노을");
+  await expect(page.locator("#courseList")).not.toContainText("평화의공원");
+  await expect(page.locator("#courseList")).not.toContainText("DMC 점심");
+
+  await page.locator("#slotChoices").getByRole("button", { name: "해질녘·저녁" }).click();
+  await expect(page.locator("#courseList")).toContainText("하늘공원");
+  await expect(page.locator("#courseList")).toContainText("어두워진 뒤 비추천");
+  await expect(page.locator("#courseList")).toContainText("18:30 전 하산 권장");
+
+  await page.locator("#planDate").fill("2026-11-29");
+  await page.locator("#slotChoices").getByRole("button", { name: "오후" }).click();
+  await expect(page.locator("#courseList")).toContainText("크리스마스 마켓");
+  if (testInfo.project.name === "phone") {
+    await page.evaluate(() => {
+      const el = [...document.querySelectorAll("h2")].find((h) => h.textContent.includes("주변 행사"));
+      el.style.scrollMarginTop = "128px";
+      el.scrollIntoView({ block: "start" });
+    });
+    await page.screenshot({ path: `${ART}/phone_events.png` });
+  }
+  await page.locator("#planDate").fill("2026-12-02");
+  await page.locator("#slotChoices").getByRole("button", { name: "오후" }).click();
+  await expect(page.locator("#courseList")).toContainText("KOFA");
+
+  await page.locator("#planMode").getByRole("button", { name: "간단 액티비티" }).click();
+  await page.locator("#planDate").fill("2026-11-29");
+  await page.locator("#slotChoices").getByRole("button", { name: "점심" }).click();
+  await expect(page.locator("#courseList")).toContainText("오늘 휴관");
+  await expect(page.locator("#courseList")).toContainText("서울에너지드림센터");
+  const center = page.locator("#courseList .card", { hasText: "서울에너지드림센터" });
+  await center.getByRole("button", { name: "지도" }).click();
+  await expect(page.locator("#courseRoute")).toContainText("분");
+  if ((await page.locator("#courseRoute").textContent()).includes("실패")) await center.getByRole("button", { name: "지도" }).click();
+  await expectStreetRoute(page, "#courseRoute", "#courseMap");
+  await noOverflow(page);
+  if (testInfo.project.name === "phone") {
+    await page.locator("#courseMap").scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${ART}/phone_activity_route.png` });
+  }
+  expect(errors).toEqual([]);
+});
+
 test("위치 권한이 없어도 누리꿈스퀘어로 식당을 본다", async ({ page, context }) => {
   const errors = watch(page);
   await mockWeather(page, false);

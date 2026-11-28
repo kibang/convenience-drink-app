@@ -1,0 +1,1538 @@
+{
+ "generatedAt": "2026-11-29T05:30:00+09:00",
+ "origin": {
+  "name": "누리꿈스퀘어",
+  "address": "서울 마포구 월드컵북로 396",
+  "lat": 37.5795,
+  "lng": 126.889
+ },
+ "sunset": {
+  "seoul": {
+   "2026-11-29": "17:15",
+   "2026-11-30": "17:14",
+   "2026-12-15": "17:15",
+   "2026-12-21": "17:17",
+   "2026-12-31": "17:23"
+  },
+  "sunrise": {
+   "2026-11-29": "07:26"
+  },
+  "source": "한국천문연구원 월별 천문현상 11월(11/29 일출 07:26·일몰 17:15, 11/30 일몰 17:14) https://astro.kasi.re.kr/kor/life/pageView/7?month=11&year=2026 · 12/31 일몰 17:23은 KASI 값을 인용한 spotts.kr · 12/15·12/21은 NOAA 근사식 계산(추정, 상암 좌표). 기존 research.json의 17:16은 계산값이며 KASI 기준은 17:15",
+  "sourceUrls": [
+   "https://astro.kasi.re.kr/kor/life/pageView/7?month=11&year=2026",
+   "https://skytime.kr/sun",
+   "https://spotts.kr/f/seasonal-2026-haneul-park-sunrise"
+  ],
+  "estimatedDates": [
+   "2026-12-15",
+   "2026-12-21"
+  ]
+ },
+ "timeOfDayWindows": {
+  "점심": "11:00-14:00",
+  "오후": "14:00-17:00",
+  "저녁": "17:00-20:00(해질녘 포함)",
+  "밤": "20:00-23:00"
+ },
+ "parkHoursRule": {
+  "worldCupPark": "06:00~21:00(10~3월), 4~9월 06:00~22:00. 야간 생물 보호로 통제.",
+  "tram": "맹꽁이전기차 1노선(난지천공원↔하늘공원) 10~11월 09:00~19:00, 12~2월 10:00~18:00, 상행 막차 운행 종료 30분 전. 요금 편도 2,000원·왕복 3,000원",
+  "conflict": "서울시 공식 표는 11~12월 21:00 폐장이지만 2019 공지는 하늘·노을공원 11~12월 19:30 통제, visitseoul 노을공원은 05:00~20:00(일출~일몰)로 표기. 하늘·노을공원은 18:30 전 하산을 권장(추정). 확인 02-300-5501",
+  "sourceUrls": [
+   "https://parks.seoul.go.kr/park/detailView.do?key=2604070019&pIdx=6",
+   "https://korean.visitseoul.net/attractions/%ED%95%98%EB%8A%98%EA%B3%B5%EC%9B%90/KOP003830",
+   "https://korean.visitseoul.net/nature/%EB%85%B8%EC%9D%84%EA%B3%B5%EC%9B%90/KOP027691",
+   "https://m.cafe.daum.net/dusktrain/9zse/2368?svc=AXZ"
+  ]
+ },
+ "walkCourses": [
+  {
+   "id": "WC1",
+   "name": "DMC 점심 15분 한 바퀴",
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "minutes": 22,
+   "walkMinutes": 14,
+   "stayMinutes": 8,
+   "minutesEstimated": true,
+   "minutesNote": "loop=false면 편도(누리꿈→마지막 지점)+머무름만 포함, 돌아오는 걷기는 returnWalkMinNotIncluded. 걷기=직선거리×1.3÷70m/분(추정) + 머무는 시간 가정(추정). 앱에서 OSRM 실거리로 대체 가능.",
+   "loop": true,
+   "returnWalkMinNotIncluded": 0,
+   "roundTripMinutes": 22,
+   "waypoints": [
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 0,
+     "stayMin": 0
+    },
+    {
+     "name": "상암문화광장(MBC 미러맨)",
+     "lat": 37.58106,
+     "lng": 126.89052,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim MBC 사옥 중심 좌표(광장 정확 좌표 아님)",
+     "walkMinFromPrev": 4,
+     "stayMin": 3
+    },
+    {
+     "name": "디지털미디어스트리트",
+     "lat": 37.58099,
+     "lng": 126.88919,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 614021445 중심",
+     "walkMinFromPrev": 2,
+     "stayMin": 2
+    },
+    {
+     "name": "가온문화공원",
+     "lat": 37.58184,
+     "lng": 126.88764,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 690432465",
+     "walkMinFromPrev": 3,
+     "stayMin": 3
+    },
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 5,
+     "stayMin": 0
+    }
+   ],
+   "timingRules": [
+    "도심 보행로: 별도 폐장 시간 없음(추정)",
+    "점심(11~14시) 식후 소화용 짧은 코스"
+   ],
+   "unsafeOrClosedAfterDark": false,
+   "notes": "출발·도착 누리꿈. MBC 앞 상암문화광장의 미러맨 조형물 → DMS → 가온문화공원 → 복귀. 도심 보행로라 연중 개방(공원 폐장 규칙 없음, 추정).",
+   "indoorAlternative": false,
+   "sourceUrls": [
+    "https://korean.visitseoul.net/etc-area/MBC/KOPnw1hit"
+   ],
+   "verifiedAt": "2026-11-29",
+   "longCourse": false
+  },
+  {
+   "id": "WC2",
+   "name": "물빛문화공원 5분 산책",
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "minutes": 21,
+   "walkMinutes": 16,
+   "stayMinutes": 5,
+   "minutesEstimated": true,
+   "minutesNote": "loop=false면 편도(누리꿈→마지막 지점)+머무름만 포함, 돌아오는 걷기는 returnWalkMinNotIncluded. 걷기=직선거리×1.3÷70m/분(추정) + 머무는 시간 가정(추정). 앱에서 OSRM 실거리로 대체 가능.",
+   "loop": true,
+   "returnWalkMinNotIncluded": 0,
+   "roundTripMinutes": 21,
+   "waypoints": [
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 0,
+     "stayMin": 0
+    },
+    {
+     "name": "물빛문화공원",
+     "lat": 37.57953,
+     "lng": 126.89395,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 690431890",
+     "walkMinFromPrev": 8,
+     "stayMin": 5
+    },
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 8,
+     "stayMin": 0
+    }
+   ],
+   "timingRules": [
+    "개방 시간 출처 없음 → 확인 필요"
+   ],
+   "unsafeOrClosedAfterDark": false,
+   "notes": "가장 짧은 코스. 식당 가기 전후 5~10분. 공원 개방시간 별도 안내는 못 찾음(영업시간 확인 필요).",
+   "indoorAlternative": false,
+   "sourceUrls": [
+    "https://korean.visitseoul.net/etc-area/MBC/KOPnw1hit"
+   ],
+   "verifiedAt": "2026-11-29",
+   "longCourse": false
+  },
+  {
+   "id": "WC3",
+   "name": "문화비축기지 + 옥토버페스트 크리스마스 마켓 (주말 한정)",
+   "timeOfDay": [
+    "오후",
+    "저녁"
+   ],
+   "minutes": 49,
+   "walkMinutes": 19,
+   "stayMinutes": 30,
+   "minutesEstimated": true,
+   "minutesNote": "loop=false면 편도(누리꿈→마지막 지점)+머무름만 포함, 돌아오는 걷기는 returnWalkMinNotIncluded. 걷기=직선거리×1.3÷70m/분(추정) + 머무는 시간 가정(추정). 앱에서 OSRM 실거리로 대체 가능.",
+   "loop": false,
+   "returnWalkMinNotIncluded": 19,
+   "roundTripMinutes": 68,
+   "waypoints": [
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 0,
+     "stayMin": 0
+    },
+    {
+     "name": "문화비축기지",
+     "lat": 37.57103,
+     "lng": 126.89416,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 690412540 / Wikipedia 37.5708,126.8942",
+     "walkMinFromPrev": 19,
+     "stayMin": 30
+    }
+   ],
+   "timingRules": [
+    "마켓 운영일: 2026-11-29, 12/5, 12/6, 12/12, 12/13, 12/19, 12/20, 12/24, 12/25 (13:00~19:00)",
+    "마켓 없는 날·시간에는 야외공원만(24시간 개방, 야간 조명·인적은 현장 확인 필요, 추정)",
+    "일몰 17:15 이후 어두워짐 → 마켓 마감(19:00) 후 귀가는 도심 보행로 이용 권장(추정)"
+   ],
+   "unsafeOrClosedAfterDark": false,
+   "notes": "문화비축기지 입구에서 옥토버페스트 크리스마스 마켓(주말·12/24·25 13:00~19:00)과 야외공원 산책. 마켓이 없는 날도 야외공원은 24시간 개방. 탱크(T1~T6) 내부는 화~일 10:00~18:00이며 일정에 따라 출입 제한.",
+   "indoorAlternative": false,
+   "sourceUrls": [
+    "https://www.yna.co.kr/view/AKR20261124133600030",
+    "https://culture.seoul.go.kr/night/sub/nightFac/view.do?facId=36&pageIndex=1"
+   ],
+   "verifiedAt": "2026-11-29",
+   "longCourse": true
+  },
+  {
+   "id": "WC4",
+   "name": "월드컵공원 평화의공원·난지연못 + 서울에너지드림센터",
+   "timeOfDay": [
+    "오후"
+   ],
+   "minutes": 87,
+   "walkMinutes": 42,
+   "stayMinutes": 45,
+   "minutesEstimated": true,
+   "minutesNote": "loop=false면 편도(누리꿈→마지막 지점)+머무름만 포함, 돌아오는 걷기는 returnWalkMinNotIncluded. 걷기=직선거리×1.3÷70m/분(추정) + 머무는 시간 가정(추정). 앱에서 OSRM 실거리로 대체 가능.",
+   "loop": false,
+   "returnWalkMinNotIncluded": 34,
+   "roundTripMinutes": 121,
+   "waypoints": [
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 0,
+     "stayMin": 0
+    },
+    {
+     "name": "서울에너지드림센터",
+     "lat": 37.5627,
+     "lng": 126.8912,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 267915920",
+     "walkMinFromPrev": 35,
+     "stayMin": 30
+    },
+    {
+     "name": "평화의공원 난지연못",
+     "lat": 37.56394,
+     "lng": 126.89517,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 301150700(난지연못)",
+     "walkMinFromPrev": 7,
+     "stayMin": 15
+    }
+   ],
+   "timingRules": [
+    "월드컵공원(평화·하늘·노을·난지천공원) 개방 06:00~21:00(11~12월, 서울시 '서울의 공원' 표), 야간에는 생물 보호로 출입 통제. 일부 자료(2019 공지)는 하늘·노을공원을 11~12월 19:30에 통제로 적어 서로 다름 → 하늘공원·노을공원은 보수적으로 18:30 전 하산 권장(추정), 정확한 시간은 02-300-5501 확인.",
+    "에너지드림센터: 마지막 입장 17:00(폐관 17:30 30분 전, 출처 표기) → 일몰(17:15) 전에 도착하도록 15:30 이전 출발 권장",
+    "공원은 21:00 폐장이지만 일몰 17:15 이후엔 어둡고 인적이 적을 수 있음 → 해지기 전 귀환 권장(추정)"
+   ],
+   "unsafeOrClosedAfterDark": true,
+   "notes": "길게 걷는 오후 코스. 에너지드림센터(무료, 화~일 09:30~17:30, 입장 마감 30분 전, 12/12 휴관)를 먼저 보고 난지연못 한 바퀴. 편도 도보가 길어서 총 40분 넘음. 하늘공원/난지천공원과 연결 가능.",
+   "indoorAlternative": false,
+   "sourceUrls": [
+    "https://www.seouledc.or.kr/ko/page/viewing",
+    "https://parks.seoul.go.kr/park/detailView.do?key=2604070019&pIdx=6"
+   ],
+   "verifiedAt": "2026-11-29",
+   "longCourse": true
+  },
+  {
+   "id": "WC5",
+   "name": "하늘공원 노을 (해지기 전 올라갔다 내려오기)",
+   "timeOfDay": [
+    "오후",
+    "저녁"
+   ],
+   "minutes": 75,
+   "walkMinutes": 25,
+   "stayMinutes": 50,
+   "minutesEstimated": true,
+   "minutesNote": "loop=false면 편도(누리꿈→마지막 지점)+머무름만 포함, 돌아오는 걷기는 returnWalkMinNotIncluded. 걷기=직선거리×1.3÷70m/분(추정) + 머무는 시간 가정(추정). 앱에서 OSRM 실거리로 대체 가능.",
+   "loop": false,
+   "returnWalkMinNotIncluded": 24,
+   "roundTripMinutes": 99,
+   "waypoints": [
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 0,
+     "stayMin": 0
+    },
+    {
+     "name": "난지천공원",
+     "lat": 37.57159,
+     "lng": 126.88757,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim relation 180889",
+     "walkMinFromPrev": 17,
+     "stayMin": 10
+    },
+    {
+     "name": "하늘공원",
+     "lat": 37.5681,
+     "lng": 126.885,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 474196879(공원 중심; 정상 전망 위치 아님)",
+     "walkMinFromPrev": 8,
+     "stayMin": 40
+    }
+   ],
+   "timingRules": [
+    "월드컵공원(평화·하늘·노을·난지천공원) 개방 06:00~21:00(11~12월, 서울시 '서울의 공원' 표), 야간에는 생물 보호로 출입 통제. 일부 자료(2019 공지)는 하늘·노을공원을 11~12월 19:30에 통제로 적어 서로 다름 → 하늘공원·노을공원은 보수적으로 18:30 전 하산 권장(추정), 정확한 시간은 02-300-5501 확인.",
+    "11/29~11/30: 전기차 11월 구간(09~19시, 상행 막차 18:30). 12/1부터 12월 구간(10~18시, 상행 막차 17:30)",
+    "일몰 17:15(11/29, KASI) → 일몰 감상은 16:00 전 출발, 17:45 전 하산 권장(추정)",
+    "밤 20:00 이후 도보 방문 비추천: 개방 종료·통제 및 어둠(공식 21:00 폐장이지만 소등 상태, 추정)"
+   ],
+   "unsafeOrClosedAfterDark": true,
+   "notes": "겨울 금빛 억새를 올해 처음 봄까지 남김(서울시 2026-01-15 발표). 전기차(맹꽁이) 1노선: 3~9월 08~20시, 10~11월 09~19시(상행 막차 18:30), 12~2월 10~18시(상행 막차 17:30, 일몰 17:15보다 이르므로 12월엔 전기차로 일몰 못 봄). 걸어 올라가려면 하늘계단(동·서). 야간 출입 통제.",
+   "indoorAlternative": false,
+   "sourceUrls": [
+    "https://parks.seoul.go.kr/park/detailView.do?key=2604070019&pIdx=6",
+    "https://news.seoul.go.kr/env/archives/567014",
+    "https://koreaoncue.com/ko/stories/haneul-park-sunset-with-mali/",
+    "https://astro.kasi.re.kr/kor/life/pageView/7?month=11&year=2026"
+   ],
+   "verifiedAt": "2026-11-29",
+   "longCourse": true
+  },
+  {
+   "id": "WC6",
+   "name": "DMC 저녁 야경 한 바퀴",
+   "timeOfDay": [
+    "저녁",
+    "밤"
+   ],
+   "minutes": 37,
+   "walkMinutes": 25,
+   "stayMinutes": 12,
+   "minutesEstimated": true,
+   "minutesNote": "loop=false면 편도(누리꿈→마지막 지점)+머무름만 포함, 돌아오는 걷기는 returnWalkMinNotIncluded. 걷기=직선거리×1.3÷70m/분(추정) + 머무는 시간 가정(추정). 앱에서 OSRM 실거리로 대체 가능.",
+   "loop": true,
+   "returnWalkMinNotIncluded": 0,
+   "roundTripMinutes": 37,
+   "waypoints": [
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 0,
+     "stayMin": 0
+    },
+    {
+     "name": "디지털미디어스트리트",
+     "lat": 37.58099,
+     "lng": 126.88919,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 614021445 중심",
+     "walkMinFromPrev": 3,
+     "stayMin": 3
+    },
+    {
+     "name": "가온문화공원",
+     "lat": 37.58184,
+     "lng": 126.88764,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 690432465",
+     "walkMinFromPrev": 3,
+     "stayMin": 3
+    },
+    {
+     "name": "상암문화광장(MBC 미러맨)",
+     "lat": 37.58106,
+     "lng": 126.89052,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim MBC 사옥 중심 좌표(광장 정확 좌표 아님)",
+     "walkMinFromPrev": 5,
+     "stayMin": 3
+    },
+    {
+     "name": "물빛문화공원",
+     "lat": 37.57953,
+     "lng": 126.89395,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim way 690431890",
+     "walkMinFromPrev": 6,
+     "stayMin": 3
+    },
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 8,
+     "stayMin": 0
+    }
+   ],
+   "timingRules": [
+    "도심 보행로: 폐장 없음(추정)",
+    "일몰 17:15 이후 야경 코스로 적합(추정)"
+   ],
+   "unsafeOrClosedAfterDark": false,
+   "notes": "해진 뒤 걷기 좋은 도심 코스(R1 확장). 광장·거리 조명은 건물 조명에 의존(추정), 영업 끝난 시간대 인적은 현장 확인.",
+   "indoorAlternative": false,
+   "sourceUrls": [
+    "https://korean.visitseoul.net/etc-area/MBC/KOPnw1hit"
+   ],
+   "verifiedAt": "2026-11-29",
+   "longCourse": false
+  },
+  {
+   "id": "WC7",
+   "name": "불광천 야간 산책 (디지털미디어시티역 방면)",
+   "timeOfDay": [
+    "저녁",
+    "밤"
+   ],
+   "minutes": 36,
+   "walkMinutes": 21,
+   "stayMinutes": 15,
+   "minutesEstimated": true,
+   "minutesNote": "loop=false면 편도(누리꿈→마지막 지점)+머무름만 포함, 돌아오는 걷기는 returnWalkMinNotIncluded. 걷기=직선거리×1.3÷70m/분(추정) + 머무는 시간 가정(추정). 앱에서 OSRM 실거리로 대체 가능.",
+   "loop": false,
+   "returnWalkMinNotIncluded": 21,
+   "roundTripMinutes": 57,
+   "waypoints": [
+    {
+     "name": "누리꿈스퀘어",
+     "lat": 37.5795,
+     "lng": 126.889,
+     "coordinatesEstimated": false,
+     "coordinateSource": "KI 지정 출발지",
+     "walkMinFromPrev": 0,
+     "stayMin": 0
+    },
+    {
+     "name": "디지털미디어시티역 인근 불광천",
+     "lat": 37.57493,
+     "lng": 126.9005,
+     "coordinatesEstimated": true,
+     "coordinateSource": "OSM Nominatim node 11982641352(역)",
+     "walkMinFromPrev": 21,
+     "stayMin": 15
+    }
+   ],
+   "timingRules": [
+    "보행·자전거 분리(서울둘레길 안내)",
+    "밤 20시 이후엔 인적/조명 현장 확인(추정)"
+   ],
+   "unsafeOrClosedAfterDark": false,
+   "notes": "보행로와 자전거도로가 분리된 불광천 산책로(서울둘레길 안내, 기존 R5). 누리꿈에서 역 방면까지 도보가 길어 편도 약 20분(추정). 월드컵공원과 달리 폐장 시간 출처 없음(밤 산책 가능 여부는 현장 확인).",
+   "indoorAlternative": false,
+   "sourceUrls": [
+    "https://gil.seoul.go.kr/trail/view.do?key=2405200010&sc_trailSeCd=SE004&sc_trailSn=95"
+   ],
+   "verifiedAt": "2026-11-29",
+   "longCourse": false
+  }
+ ],
+ "events": [
+  {
+   "id": "E1",
+   "name": "옥토버페스트 크리스마스 마켓",
+   "venue": "문화비축기지 입구(마포구 증산로 87)",
+   "lat": 37.57103,
+   "lng": 126.89416,
+   "coordinatesEstimated": true,
+   "startDate": "2026-11-28",
+   "endDate": "2026-12-25",
+   "dailyHours": "13:00~19:00",
+   "price": "입장료 언급 없음(맥주·굿즈 판매 마켓). 가격 정보 없음",
+   "sourceUrl": "https://www.yna.co.kr/view/AKR20261124133600030",
+   "verifiedAt": "2026-11-29",
+   "category": "market",
+   "distanceKmStraight": 1.05,
+   "walkMinEstimate": 19,
+   "indoor": false,
+   "notes": "매주 주말(토·일)과 12/24·25 총 10회. 보도 간 종료일 표기가 달라(12/20 vs 12/25) 10회 기준으로 12/26·27은 제외. 오늘(11/29 일) 열림.",
+   "specificDates": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "extraSourceUrls": [
+    "https://www.asiatime.co.kr/article/20261124500441",
+    "https://theseoulist.com/kr/plan-your-trip/seoul-christmas-markets-2026"
+   ]
+  },
+  {
+   "id": "E2",
+   "name": "한국영화박물관 기획전시 〈온 스크린, 오프 스크린: 한국 극장 건축〉",
+   "venue": "한국영상자료원 한국영화박물관 기획전시실",
+   "lat": 37.58037,
+   "lng": 126.89001,
+   "coordinatesEstimated": true,
+   "startDate": "2026-11-13",
+   "endDate": "2027-02-27",
+   "dailyHours": "화~토 10:30~19:00(입장 마감 폐관 30분 전), 일·월 휴관",
+   "price": "무료(박물관 이용안내: 전시 관람 무료)",
+   "sourceUrl": "https://www.koreafilm.or.kr/museum/exhibition/EI_00061",
+   "verifiedAt": "2026-11-29",
+   "category": "exhibition",
+   "distanceKmStraight": 0.13,
+   "walkMinEstimate": 2,
+   "indoor": true,
+   "notes": "오늘(일)·내일(월)은 휴관. 화요일부터 관람 가능. 사전예약 또는 현장접수.",
+   "extraSourceUrls": [
+    "https://www.koreafilm.or.kr/pages/PC_00000012"
+   ]
+  },
+  {
+   "id": "E3",
+   "name": "시네마테크KOFA 〈별들의 시간 불멸의 신화〉 이순재·윤일봉·김지미 1주기 추모전",
+   "venue": "시네마테크KOFA(한국영상자료원 지하 1층)",
+   "lat": 37.58032,
+   "lng": 126.89021,
+   "coordinatesEstimated": true,
+   "startDate": "2026-12-01",
+   "endDate": "2026-12-05",
+   "dailyHours": "12/1 13:00·16:00·18:30, 12/2 14:00·19:00, 12/3 13:00·16:00·19:00, 12/4 15:00·18:30, 12/5 16:00 (상영 일정표 기준)",
+   "price": "무료(시네마테크KOFA FAQ: 전 상영 무료, 좌석 발권 필요)",
+   "sourceUrl": "https://www.koreafilm.or.kr/cinematheque/programs/PI_01676",
+   "verifiedAt": "2026-11-29",
+   "category": "screening",
+   "distanceKmStraight": 0.14,
+   "walkMinEstimate": 3,
+   "indoor": true,
+   "notes": "일 월 휴관. 일부 작품 청소년 관람불가 표기(을화·화녀 82·초연·여자형사 마리·빙점·외인들·나무들 비탈에 서다). 홈페이지 예매는 5일 후 상영작까지.",
+   "extraSourceUrls": [
+    "https://www.koreafilm.or.kr/cinematheque/schedule",
+    "https://www.koreafilm.or.kr/service/faq?type=01"
+   ]
+  },
+  {
+   "id": "E4",
+   "name": "시네마테크KOFA 12월 프로그래머의 초이스 〈눈 둘 데가 없네〉(홍상수, 영어자막 E)",
+   "venue": "시네마테크KOFA 2관",
+   "lat": 37.58032,
+   "lng": 126.89021,
+   "coordinatesEstimated": true,
+   "startDate": "2026-12-02",
+   "endDate": "2026-12-08",
+   "dailyHours": "12/2 17:00, 12/8 13:00 (일정표에 나온 회차)",
+   "price": "무료(좌석 발권 필요)",
+   "sourceUrl": "https://www.koreafilm.or.kr/cinematheque/programs/PI_01672",
+   "verifiedAt": "2026-11-29",
+   "category": "screening",
+   "distanceKmStraight": 0.14,
+   "walkMinEstimate": 3,
+   "indoor": true,
+   "notes": "12세 이상 관람가, 러닝타임 72분. 일정표에서 12/2·12/8 회차만 확인됨(그 사이 날짜는 일정표에 상영 없음).",
+   "extraSourceUrls": [
+    "https://www.koreafilm.or.kr/cinematheque/schedule"
+   ]
+  },
+  {
+   "id": "E5",
+   "name": "시네마테크KOFA 홍기선 감독 10주기 추모전 (GV·포럼 포함)",
+   "venue": "시네마테크KOFA",
+   "lat": 37.58032,
+   "lng": 126.89021,
+   "coordinatesEstimated": true,
+   "startDate": "2026-12-10",
+   "endDate": "2026-12-12",
+   "dailyHours": "12/10 15:30·18:30, 12/11 13:00·15:00·18:30, 12/12 13:00·15:00·18:30",
+   "price": "무료(좌석 발권 필요)",
+   "sourceUrl": "https://www.koreafilm.or.kr/cinematheque/screenings",
+   "verifiedAt": "2026-11-29",
+   "category": "screening",
+   "distanceKmStraight": 0.14,
+   "walkMinEstimate": 3,
+   "indoor": true,
+   "notes": "단편 섹션·포럼 2회·〈선택〉〈1급기밀〉 GV(관객과의 대화) 포함. 일부 청소년 관람불가 표기.",
+   "extraSourceUrls": [
+    "https://www.koreafilm.or.kr/cinematheque/schedule"
+   ]
+  },
+  {
+   "id": "E6",
+   "name": "시네마테크KOFA 30주년 특별상영 〈정글스토리〉 GV",
+   "venue": "시네마테크KOFA 1관",
+   "lat": 37.58032,
+   "lng": 126.89021,
+   "coordinatesEstimated": true,
+   "startDate": "2026-12-08",
+   "endDate": "2026-12-08",
+   "dailyHours": "19:00",
+   "price": "무료(좌석 발권 필요)",
+   "sourceUrl": "https://www.koreafilm.or.kr/cinematheque/schedule",
+   "verifiedAt": "2026-11-29",
+   "category": "screening",
+   "distanceKmStraight": 0.14,
+   "walkMinEstimate": 3,
+   "indoor": true,
+   "notes": "같은 날 13:00 〈눈 둘 데가 없네〉, 15:00 가치봄영화 특별상영 〈폭설〉(15세 이상, 한글자막 CC) 있음."
+  },
+  {
+   "id": "E7",
+   "name": "오월오일 단독 콘서트: Bonfire",
+   "venue": "문화비축기지 T2 실내공연장",
+   "lat": 37.57103,
+   "lng": 126.89416,
+   "coordinatesEstimated": true,
+   "startDate": "2026-12-04",
+   "endDate": "2026-12-06",
+   "dailyHours": "금 19:30 · 토 17:00 · 일 16:00 (120분)",
+   "price": "스탠딩 99,000원 (공연 정보 사이트 기준)",
+   "sourceUrl": "https://thisweekend.events/events/kr%3Akopis%3APF304905",
+   "verifiedAt": "2026-11-29",
+   "category": "concert",
+   "distanceKmStraight": 1.05,
+   "walkMinEstimate": 19,
+   "indoor": true,
+   "notes": "티켓 공연(예매 필요). KOPIS 공연정보 기반 사이트와 민트페이퍼 일정에서 날짜 일치 확인; 공식 예매처 직접 확인은 못 함.",
+   "extraSourceUrls": [
+    "https://munhwamap.kr/e/KPF304905",
+    "https://mintpaper.co.kr/originals/4649"
+   ]
+  },
+  {
+   "id": "E8",
+   "name": "하늘공원 겨울 억새 (예초를 3~5월로 연기, 올해 처음)",
+   "venue": "하늘공원",
+   "lat": 37.5681,
+   "lng": 126.885,
+   "coordinatesEstimated": true,
+   "startDate": "2026-01-15",
+   "endDate": "2027-03-31",
+   "dailyHours": "공원 개방 06:00~21:00(공식 표), 전기차 12~2월 10:00~18:00",
+   "price": "공원 무료, 맹꽁이전기차 편도 2,000원·왕복 3,000원",
+   "sourceUrl": "https://news.seoul.go.kr/env/archives/567014",
+   "verifiedAt": "2026-11-29",
+   "category": "scenery",
+   "distanceKmStraight": 1.32,
+   "walkMinEstimate": 24,
+   "indoor": false,
+   "notes": "억새 자체가 볼거리(행사 아님). 예초 시기가 3~5월로 표기돼 종료일은 3월 말 추정 → 방문 전 확인. 야간 통제.",
+   "extraSourceUrls": [
+    "https://parks.seoul.go.kr/park/detailView.do?key=2604070019&pIdx=6",
+    "https://korean.visitseoul.net/attractions/%ED%95%98%EB%8A%98%EA%B3%B5%EC%9B%90/KOP003830"
+   ]
+  },
+  {
+   "id": "E9",
+   "name": "2026 HUG RUN 허그런 (참가형 러닝대회)",
+   "venue": "월드컵공원 평화의공원 평화광장",
+   "lat": 37.5627,
+   "lng": 126.8943,
+   "coordinatesEstimated": true,
+   "startDate": "2026-12-05",
+   "endDate": "2026-12-05",
+   "dailyHours": "07:00 집결, 08:00 출발",
+   "price": "10km 60,000원 / 5km 50,000원 (마라톤플러스 정리 기준, 접수 마감 표기도 있음)",
+   "sourceUrl": "https://hugrun.kr/entry",
+   "verifiedAt": "2026-11-29",
+   "category": "race",
+   "distanceKmStraight": 1.93,
+   "walkMinEstimate": 36,
+   "indoor": false,
+   "notes": "관람 행사 아님. 평화의공원 일대 혼잡 예상 → 오전 산책·주차 주의 안내용.",
+   "extraSourceUrls": [
+    "https://www.marathonplus.co.kr/schedule/view.php?idx=168&month=12&year=2026"
+   ]
+  },
+  {
+   "id": "E10",
+   "name": "제6회 2026 청춘런 (참가형 러닝대회)",
+   "venue": "월드컵공원 평화의공원 평화광장",
+   "lat": 37.5627,
+   "lng": 126.8943,
+   "coordinatesEstimated": true,
+   "startDate": "2026-12-06",
+   "endDate": "2026-12-06",
+   "dailyHours": "07:00 집결, 08:00 출발",
+   "price": "전 종목 45,000원 (공식 사이트)",
+   "sourceUrl": "https://www.youthrun.co.kr/main/main.php",
+   "verifiedAt": "2026-11-29",
+   "category": "race",
+   "distanceKmStraight": 1.93,
+   "walkMinEstimate": 36,
+   "indoor": false,
+   "notes": "관람 행사 아님. 월드컵경기장역 1번 출구 651m, 마라톤 마포농수산물시장 주차장 주차 불가 안내.",
+   "extraSourceUrls": [
+    "https://www.youthrun.co.kr/sub_competition/location.php"
+   ]
+  },
+  {
+   "id": "E11",
+   "name": "서울함공원 겨울 특별전시 〈얼음왕국으로의 초대〉(2km 밖)",
+   "venue": "서울함공원(마포구 마포나루길 407)",
+   "lat": 37.55349,
+   "lng": 126.89718,
+   "coordinatesEstimated": true,
+   "startDate": "2026-11-14",
+   "endDate": "2027-01-31",
+   "dailyHours": "11~2월 화~일 10:00~18:00 (입장 마감 17:30), 월요일 휴관",
+   "price": "서울함공원 입장료: 성인 3,000원, 청소년·군인 2,000원, 어린이 1,000원",
+   "sourceUrl": "https://www.seoulbattleshippark.com/notice/215",
+   "verifiedAt": "2026-11-29",
+   "category": "exhibition",
+   "distanceKmStraight": 2.98,
+   "walkMinEstimate": 55,
+   "indoor": null,
+   "notes": "누리꿈에서 직선 약 3.0km로 걷기엔 멀어 지하철·차량 이동 전제. 일요일도 운영(18:00까지). 예약 불필요(현장).",
+   "extraSourceUrls": [
+    "https://www.seoulbattleshippark.com/content/guide",
+    "https://hangang.seoul.go.kr/www/eventMng/list.do?mid=538"
+   ],
+   "outsideWalkableRadius": true
+  }
+ ],
+ "activities": [
+  {
+   "id": "A1",
+   "name": "한국영화박물관 (상설·기획 전시)",
+   "category": "전시",
+   "lat": 37.58037,
+   "lng": 126.89001,
+   "coordinatesEstimated": true,
+   "address": "마포구 월드컵북로 400",
+   "hours": "화~토 10:30~19:00 (입장 마감 폐관 30분 전), 일·월 휴관 — 공식 이용안내 2026-11-29 재확인",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "점심",
+    "오후",
+    "저녁"
+   ],
+   "durationMin": 60,
+   "price": "무료",
+   "distanceKmStraight": 0.13,
+   "walkMinEstimate": 2,
+   "sourceUrl": "https://www.koreafilm.or.kr/pages/PC_00000012",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-reverified",
+   "notes": "일요일(오늘)·월요일 휴관. 10인 이상 단체는 사전 예약. 주차 2시간 무료(안내데스크 차량번호)."
+  },
+  {
+   "id": "A2",
+   "name": "시네마테크KOFA (무료 상영)",
+   "category": "영화",
+   "lat": 37.58032,
+   "lng": 126.89021,
+   "coordinatesEstimated": true,
+   "address": "한국영상자료원 지하 1층",
+   "hours": "화~토, 티켓박스는 첫 회 1시간 전~마지막 회 시작까지. 일·월 휴관",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "오후",
+    "저녁"
+   ],
+   "durationMin": 120,
+   "price": "무료(좌석 발권 필요, 1인 2매)",
+   "distanceKmStraight": 0.14,
+   "walkMinEstimate": 3,
+   "sourceUrl": "https://www.koreafilm.or.kr/cinematheque/schedule",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-reverified",
+   "notes": "상영 일정은 events E3~E6 참고. 11/29(일), 11/30(월)은 상영 없음, 12/1부터."
+  },
+  {
+   "id": "A3",
+   "name": "영상도서관 (영화 DVD 감상·자료 열람)",
+   "category": "도서관/영화감상",
+   "lat": 37.58041,
+   "lng": 126.88959,
+   "coordinatesEstimated": true,
+   "address": "한국영상자료원 상암본원",
+   "hours": "화~토 10:00~18:50 (자료 대여 신청 18:30 마감), 일·월 휴관 — 공식 안내 2026-11-29 확인",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "durationMin": 90,
+   "price": "무료",
+   "distanceKmStraight": 0.11,
+   "walkMinEstimate": 2,
+   "sourceUrl": "https://www.koreafilm.or.kr/pages/PC_00000021",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-reverified",
+   "notes": "1인석 DVD/Blu-ray 감상(만 15세 이상), 다인 감상실(3~8인, 전화 예약 02-3153-2051). 비 오는 날 혼자 쉬기 좋음(추정)."
+  },
+  {
+   "id": "A4",
+   "name": "디지털파빌리온 XR 쇼룸 (KoVAC)",
+   "category": "VR/XR 체험",
+   "lat": 37.57912,
+   "lng": 126.89029,
+   "coordinatesEstimated": true,
+   "address": "누리꿈스퀘어 디지털파빌리온",
+   "hours": "평일 10:00~17:00, 토·일·공휴일 휴관 (NIPA 이용안내, 게시일 2025-09-01)",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "durationMin": 40,
+   "price": "무료",
+   "distanceKmStraight": 0.12,
+   "walkMinEstimate": 2,
+   "sourceUrl": "https://www.sto.or.kr/promo/15684_/15684",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-reverified",
+   "notes": "운영대상이 기업·기관·학생 등으로 안내되어 일반인 개별 방문 가능 여부는 02-2132-1179 확인 필요. 예약담당 번호 표기. 오늘(일) 휴관. 이전 한산 VR쇼는 종료됨."
+  },
+  {
+   "id": "A5",
+   "name": "코알라클라이밍 상암점 (누리꿈 B1)",
+   "category": "클라이밍",
+   "lat": 37.579398,
+   "lng": 126.891311,
+   "coordinatesEstimated": true,
+   "address": "누리꿈스퀘어 지하 1층 1040호",
+   "hours": "출처 불일치: HOLDAY 오늘 10:00~23:00 / 다른 정리는 평일 10:00~23:00·주말 10:00~19:00 → 주말·일요일 영업시간 확인 필요",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "점심",
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "durationMin": 90,
+   "price": "1일 이용권 20,000원(네이버 플레이스 2026-08-08 수집, 브랜드 참고 요금)",
+   "distanceKmStraight": 0.2,
+   "walkMinEstimate": 4,
+   "sourceUrl": "https://holday.rocks/gym/%EC%BD%94%EC%95%8C%EB%9D%BC%ED%81%B4%EB%9D%BC%EC%9D%B4%EB%B0%8D%EC%A7%90",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-reverified",
+   "notes": "문보드 시설. 연락 070-7733-4768(표기). 신발 대여·초보 안내는 확인 필요."
+  },
+  {
+   "id": "A6",
+   "name": "메가박스 상암월드컵경기장 (영화)",
+   "category": "영화",
+   "lat": 37.56907,
+   "lng": 126.8982,
+   "coordinatesEstimated": true,
+   "address": "마포구 월드컵로 240 서울월드컵경기장 1층",
+   "hours": "영업 10:00~22:00(나무위키), 11/28 상영 09:10~22:10(무비바라 시간표) — 공식 예매처에서 당일 시간표 확인",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "durationMin": 150,
+   "price": "가격 확인 필요",
+   "distanceKmStraight": 1.42,
+   "walkMinEstimate": 26,
+   "sourceUrl": "https://m.megabox.co.kr/booking/theater?brchDirectAt=Y&brchNo1=1351",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-reverified",
+   "notes": "Dolby Vision+Atmos관·컴포트·리클라이너 등 9개관 1,025석(나무위키). 11/29 상영작 21편(씨네틱스 표기). 누리꿈에서 직선 약 1.4km라 도보 약 26분(추정).",
+   "extraSourceUrls": [
+    "https://namu.wiki/w/%EB%A9%94%EA%B0%80%EB%B0%95%EC%8A%A4%20%EC%83%81%EC%95%94%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B2%BD%EA%B8%B0%EC%9E%A5",
+    "https://moviebara.com/cinema/megabox-sangam-world-cup-stadium"
+   ]
+  },
+  {
+   "id": "A7",
+   "name": "풋볼 팬타지움 (2002 월드컵 기념관)",
+   "category": "전시/체험",
+   "lat": 37.5685,
+   "lng": 126.89634,
+   "coordinatesEstimated": true,
+   "address": "마포구 월드컵로 240 서문측",
+   "hours": "화~일 10:00~18:00 (입장 마감 17:00), 월요일 휴관 — 공식 CONTACT 페이지 확인",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "durationMin": 60,
+   "price": "요금 확인 필요",
+   "distanceKmStraight": 1.38,
+   "walkMinEstimate": 26,
+   "sourceUrl": "https://www.faentasium.com/contact",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-reverified",
+   "notes": "문의 02-305-2002. 주차 최초 2시간 2,000원(서문 주차장 영수증 인증)."
+  },
+  {
+   "id": "A8",
+   "name": "서울월드컵경기장 스타디움 투어",
+   "category": "투어",
+   "lat": 37.5683,
+   "lng": 126.89725,
+   "coordinatesEstimated": true,
+   "address": "마포구 월드컵로 240 투어 대기실",
+   "hours": "09:00·11:00·14:00·16:00 하루 4회, 약 1시간 (경기·행사 일정에 따라 변동 가능)",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": false,
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "durationMin": 60,
+   "price": "입장료 1,000원 (18세 이하·65세 이상 500원, 다둥이카드 면제)",
+   "distanceKmStraight": 1.44,
+   "walkMinEstimate": 27,
+   "sourceUrl": "https://www.sisul.or.kr/open_content/worldcup/guidance/course.jsp",
+   "verifiedAt": "2026-11-29",
+   "status": "new",
+   "notes": "서울시 공공서비스예약으로만 접수(현장예매 불가, 심사 선정·정원 30명 표기). 접수기간 2026-11-23 14:00~12-28 09:00. 당일 즉흥 방문 불가.",
+   "extraSourceUrls": [
+    "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S251229135612718733"
+   ],
+   "requiresReservation": true
+  },
+  {
+   "id": "A9",
+   "name": "서울에너지드림센터 (에너지·기후변화 전시)",
+   "category": "전시/체험",
+   "lat": 37.5627,
+   "lng": 126.8912,
+   "coordinatesEstimated": true,
+   "address": "마포구 증산로 14 (평화의공원 내)",
+   "hours": "화~일 09:30~17:30 (폐관 30분 전 입장 마감), 월요일·1/1·명절·12/12 개관기념일 휴관",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "durationMin": 60,
+   "price": "무료(자유관람)",
+   "distanceKmStraight": 1.88,
+   "walkMinEstimate": 35,
+   "sourceUrl": "https://www.seouledc.or.kr/ko/page/viewing",
+   "verifiedAt": "2026-11-29",
+   "status": "new",
+   "notes": "일요일(오늘) 열림. 1층 에너지드림관, 2층 기후변화배움터, 3층 드림도서관(공식 안내). 주차장 별도 없음(평화의공원 주차장, 10분당 300원 표기). 누리꿈에서 도보 약 35분(추정)."
+  },
+  {
+   "id": "A10",
+   "name": "문화비축기지 야외공원·Tank6 카페",
+   "category": "공원/산책",
+   "lat": 37.57103,
+   "lng": 126.89416,
+   "coordinatesEstimated": true,
+   "address": "마포구 증산로 87",
+   "hours": "야외공원 24시간 개방, 탱크 T1~T6 화~일 10:00~18:00(일정에 따라 출입 제한), 카페 Tank6 화~일 10:00~19:00",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": false,
+   "timeOfDay": [
+    "점심",
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "durationMin": 60,
+   "price": "무료",
+   "distanceKmStraight": 1.05,
+   "walkMinEstimate": 19,
+   "sourceUrl": "https://culture.seoul.go.kr/night/sub/nightFac/view.do?facId=36&pageIndex=1",
+   "verifiedAt": "2026-11-29",
+   "status": "new",
+   "notes": "2025-04부터 탱크 내부 상시 관람 불가(사용수익허가 시설, parks.seoul.go.kr 안내). 주말 크리스마스 마켓 E1과 연계.",
+   "extraSourceUrls": [
+    "https://parks.seoul.go.kr/content.do?key=2604300014"
+   ]
+  },
+  {
+   "id": "A11",
+   "name": "골프존파크 상암M (스크린골프)",
+   "category": "스크린골프",
+   "lat": 37.57848,
+   "lng": 126.8942365,
+   "coordinatesEstimated": true,
+   "address": "마포구 매봉산로 80",
+   "hours": "영업시간 확인 필요",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "durationMin": 90,
+   "price": "가격 확인 필요",
+   "distanceKmStraight": 0.48,
+   "walkMinEstimate": 9,
+   "sourceUrl": "https://golfgosu.net/golf-s2iko93k0",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-reverified",
+   "notes": "전화 02-304-0725 표기(statnorth). 영업시간·가격은 매장 확인 필요.",
+   "extraSourceUrls": [
+    "https://statnorth.kr/sports-facilities/%EC%84%9C%EC%9A%B8/%EB%A7%88%ED%8F%AC%EA%B5%AC/%EC%83%81%EC%95%94%EB%8F%99"
+   ]
+  },
+  {
+   "id": "A12",
+   "name": "골프존파크 상암블랙점 (스크린골프)",
+   "category": "스크린골프",
+   "lat": 37.5816532,
+   "lng": 126.8859519,
+   "coordinatesEstimated": true,
+   "address": "마포구 상암동",
+   "hours": "영업시간 확인 필요",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "durationMin": 90,
+   "price": "가격 확인 필요",
+   "distanceKmStraight": 0.36,
+   "walkMinEstimate": 7,
+   "sourceUrl": "https://m.blog.naver.com/pit_auto01/223105051775",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-unverified",
+   "notes": "기존 데이터 유지(이번에 영업 재확인 못 함)."
+  },
+  {
+   "id": "A13",
+   "name": "게임파티룸 다락 상암점",
+   "category": "보드게임/파티룸",
+   "lat": 37.5774582,
+   "lng": 126.8937837,
+   "coordinatesEstimated": true,
+   "address": "마포구 월드컵북로44길 71",
+   "hours": "00:00~24:00 표기(당근 업체 프로필), 네이버 예약제",
+   "partySizes": [
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "durationMin": 120,
+   "price": "가격 확인 필요",
+   "distanceKmStraight": 0.48,
+   "walkMinEstimate": 9,
+   "sourceUrl": "https://www.daangn.com/kr/local-profile/%EA%B2%8C%EC%9E%84%ED%8C%8C%ED%8B%B0%EB%A3%B8-%EB%8B%A4%EB%9D%BD-%EC%83%81%EC%95%94%EC%A0%90-4r81z1czxb95/",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-reverified",
+   "notes": "게임 특화 프라이빗 파티룸(예약제, 당일 즉석 입장 아님). \"상암 DMC 유일\" 홍보 문구는 업체 주장."
+  },
+  {
+   "id": "A14",
+   "name": "디엠씨노래연습장",
+   "category": "노래방",
+   "lat": 37.5753954,
+   "lng": 126.8957635,
+   "coordinatesEstimated": true,
+   "address": "마포구 상암동",
+   "hours": "영업시간 확인 필요",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "저녁",
+    "밤"
+   ],
+   "durationMin": 60,
+   "price": "가격 확인 필요",
+   "distanceKmStraight": 0.75,
+   "walkMinEstimate": 14,
+   "sourceUrl": "https://place.udanax.org/p/1050242/%EB%94%94%EC%97%A0%EC%94%A8%EB%85%B8%EB%9E%98%EC%97%B0%EC%8A%B5%EC%9E%A5",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-unverified",
+   "notes": "기존 데이터 유지(영업 재확인 못 함)."
+  },
+  {
+   "id": "A15",
+   "name": "청인당구장",
+   "category": "당구",
+   "lat": 37.57844,
+   "lng": 126.89499,
+   "coordinatesEstimated": true,
+   "address": "마포구 상암동 4-2 효인빌딩 3층 301호",
+   "hours": "영업시간 확인 필요",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "durationMin": 60,
+   "price": "가격 확인 필요",
+   "distanceKmStraight": 0.54,
+   "walkMinEstimate": 10,
+   "sourceUrl": "https://exa.ai/library/places?ids=jph90kw43px%2Crwg8y0g8gmf%2Ch31x2k45s98%2Cgqkps91r058%2Cjtgfjk3gr37%2C4jtv8m8btf0%2C4mc16csgmmv%2Cxc5b0z0q5h5%2Cdrlx5fddst9%2Cm5qr94syz0g",
+   "verifiedAt": "2026-11-29",
+   "status": "existing-unverified",
+   "notes": "기존 데이터 유지(영업 재확인 못 함)."
+  },
+  {
+   "id": "A16",
+   "name": "마포구민체육센터 볼링장 (2km 밖, 망원동)",
+   "category": "볼링",
+   "lat": 37.5566171,
+   "lng": 126.897028,
+   "coordinatesEstimated": true,
+   "address": "마포구 월드컵로25길 190",
+   "hours": "볼링장 09:00~22:00 (센터 홈페이지 표기, 일요일 운영은 별도 확인 필요)",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": true,
+   "timeOfDay": [
+    "오후",
+    "저녁"
+   ],
+   "durationMin": 60,
+   "price": "가격 확인 필요",
+   "distanceKmStraight": 2.64,
+   "walkMinEstimate": 49,
+   "sourceUrl": "http://www.maposc.or.kr/",
+   "verifiedAt": "2026-11-29",
+   "status": "new",
+   "notes": "상암 근처에서 영업 확인된 볼링장은 이곳뿐이었음. 누리꿈에서 직선 약 2.6km → 차량·지하철 전제.",
+   "outsideWalkableRadius": true
+  },
+  {
+   "id": "A17",
+   "name": "서울함공원 (2km 밖)",
+   "category": "전시/체험",
+   "lat": 37.55349,
+   "lng": 126.89718,
+   "coordinatesEstimated": true,
+   "address": "마포구 마포나루길 407",
+   "hours": "11~2월 화~일 10:00~18:00 (입장 마감 17:30), 월요일 휴관",
+   "partySizes": [
+    "1",
+    "2",
+    "3-4",
+    "5+"
+   ],
+   "partySizesEstimated": true,
+   "indoor": null,
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "durationMin": 60,
+   "price": "성인 3,000원·청소년/군인 2,000원·어린이 1,000원",
+   "distanceKmStraight": 2.98,
+   "walkMinEstimate": 55,
+   "sourceUrl": "https://www.seoulbattleshippark.com/content/guide",
+   "verifiedAt": "2026-11-29",
+   "status": "new",
+   "notes": "전시 E11 참고. 건물 내부에 화장실 없음(다목적광장 화장실 이용). 반려동물 출입 금지.",
+   "outsideWalkableRadius": true
+  }
+ ],
+ "tagsForExisting": [
+  {
+   "target": "R1 DMC 야경 소화 산책",
+   "type": "route",
+   "timeOfDay": [
+    "점심",
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "indoor": false,
+   "note": "WC1·WC6과 동일 구간"
+  },
+  {
+   "target": "R2 평화의공원 난지연못 한 바퀴",
+   "type": "route",
+   "timeOfDay": [
+    "오후"
+   ],
+   "indoor": false,
+   "note": "공원 21:00 폐장이지만 일몰 17:15 이후엔 비추천(추정)"
+  },
+  {
+   "target": "R3 하늘공원 억새·노을 코스",
+   "type": "route",
+   "timeOfDay": [
+    "오후",
+    "저녁"
+   ],
+   "indoor": false,
+   "note": "해지기 전 하산. 12월 전기차 상행 막차 17:30, 야간 통제. 11월 19:00 마감이라는 기존 메모는 공식 표(21:00)와 달라 확인 필요"
+  },
+  {
+   "target": "R4 메타세쿼이아길 → 난지한강공원",
+   "type": "route",
+   "timeOfDay": [
+    "오후"
+   ],
+   "indoor": false,
+   "note": "월드컵공원 개방시간(06~21시) 적용 구간, 일몰 후 비추천(추정)"
+  },
+  {
+   "target": "R5 불광천 따라 한강까지",
+   "type": "route",
+   "timeOfDay": [
+    "저녁",
+    "밤"
+   ],
+   "indoor": false,
+   "note": "보행·자전거 분리 안내. 야간 조명은 현장 확인"
+  },
+  {
+   "target": "RR1 비 오는 날: 누리꿈·KGIT·MBC 실내 동선",
+   "type": "rain_route",
+   "timeOfDay": [
+    "점심",
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "indoor": true,
+   "note": "상점 영업시간에 따라 저녁·밤 이용 제한"
+  },
+  {
+   "target": "한국영화박물관",
+   "type": "indoor",
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "indoor": true,
+   "note": "화~토 10:30~19:00, 일·월 휴관"
+  },
+  {
+   "target": "시네마테크KOFA",
+   "type": "indoor",
+   "timeOfDay": [
+    "오후",
+    "저녁"
+   ],
+   "indoor": true,
+   "note": "회차 13:00~19:00 위주, 일·월 휴관"
+  },
+  {
+   "target": "영상도서관 (한국영상자료원)",
+   "type": "indoor",
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "indoor": true,
+   "note": "화~토 10:00~18:50"
+  },
+  {
+   "target": "디지털파빌리온 XR 쇼룸 (KoVAC)",
+   "type": "indoor",
+   "timeOfDay": [
+    "점심",
+    "오후"
+   ],
+   "indoor": true,
+   "note": "평일 10:00~17:00"
+  },
+  {
+   "target": "코알라클라이밍 상암점",
+   "type": "activity",
+   "timeOfDay": [
+    "점심",
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "indoor": true,
+   "note": "주말 영업시간 출처 불일치"
+  },
+  {
+   "target": "골프존파크 상암M",
+   "type": "activity",
+   "timeOfDay": [
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "indoor": true,
+   "note": "영업시간 확인 필요"
+  },
+  {
+   "target": "골프존파크 상암블랙점",
+   "type": "activity",
+   "timeOfDay": [
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "indoor": true,
+   "note": "영업시간 확인 필요"
+  },
+  {
+   "target": "게임파티룸 다락 상암점",
+   "type": "activity",
+   "timeOfDay": [
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "indoor": true,
+   "note": "예약제"
+  },
+  {
+   "target": "디엠씨노래연습장",
+   "type": "activity",
+   "timeOfDay": [
+    "저녁",
+    "밤"
+   ],
+   "indoor": true,
+   "note": "영업시간 확인 필요"
+  },
+  {
+   "target": "청인당구장",
+   "type": "activity",
+   "timeOfDay": [
+    "오후",
+    "저녁",
+    "밤"
+   ],
+   "indoor": true,
+   "note": "영업시간 확인 필요"
+  },
+  {
+   "target": "서울월드컵경기장 (홈플러스·메가박스·풋볼팬타지움)",
+   "type": "indoor",
+   "timeOfDay": [
+    "오후",
+    "저녁"
+   ],
+   "indoor": true,
+   "note": "A6·A7·A8로 분리해 세부 시간 갱신"
+  }
+ ],
+ "skipped": [
+  {
+   "name": "서울라이트 광화문 / 서울빛초롱축제(청계천) / 서울라이트 DDP",
+   "reason": "상암에서 약 9~10km 이상, 범위 밖(참고만)",
+   "sourceUrl": "https://infoup.kr/guide/seoul-light-festival-schedule-2026"
+  },
+  {
+   "name": "2026 새한미디어 마라톤 (평화광장)",
+   "reason": "오늘(11/29) 열린 것으로만 확인, 시각·공식 페이지 미확인, 참가형",
+   "sourceUrl": "https://haengsamaru.com/region/seoul/mapo-gu"
+  },
+  {
+   "name": "밤섬 마라톤 12/13, 기부런 12/12, 청춘 릴레이 12/19, 슬로우런 12/20, 코리아 시즌 레이스 12/26 (평화광장)",
+   "reason": "행사 집계 사이트에만 있고 공식 페이지·시각 미확인(참가형). 12/5·12/6은 공식 사이트 확인되어 events에 포함",
+   "sourceUrl": "https://haengsamaru.com/region/seoul/mapo-gu"
+  },
+  {
+   "name": "문화비축기지 Hey: Day COUNTDOWN PARTY (12/31~1/1)",
+   "reason": "집계 사이트 1곳만 있고 시간·가격·예매처 미확인",
+   "sourceUrl": "https://haengsamaru.com/region/seoul/mapo-gu"
+  },
+  {
+   "name": "억새풀 자연미술 전시 제9회 (평화의공원 유니세프광장 추정)",
+   "reason": "용역 계약만 확인(2026-11-19, 서울비드). 전시 기간·장소 공식 공지 아직 없음. 지난 8회는 2025-12-10~2026-03-31",
+   "sourceUrl": "https://seoul.bid/bids/R26BK01840169?src=open_opening"
+  },
+  {
+   "name": "서울월드컵경기장 12월 경기·행사",
+   "reason": "시설공단 일정 달력이 동적 로딩이라 12월 항목을 읽지 못함(11/28 서울-대전전은 종료). 확인되는 일정 없음",
+   "sourceUrl": "https://sisul.or.kr/open_content/sub/schedule/list.do?month=12&site_div=worldcupst&year=2026"
+  },
+  {
+   "name": "MBC/누리꿈 공개 행사·마포 DMC 크리스마스 트리/마켓",
+   "reason": "검색에서 상암 일대 12월 공개 행사 공식 공지를 찾지 못함(마포구청 트리 점등은 11/27 구청 로비 행사로 범위 밖)",
+   "sourceUrl": "https://www.sijung.co.kr/news/articleView.html?idxno=442430"
+  },
+  {
+   "name": "K-live X VR Park (디지털파빌리온 4층)",
+   "reason": "2017 개관 기사와 지도 목록만 있고 현재 영업·요금 미확인",
+   "sourceUrl": "https://zdnet.co.kr/view/?no=20171221093221"
+  },
+  {
+   "name": "서울XR센터 1층 시민 개방 체험 공간",
+   "reason": "서울시 보도자료에 개방 공간을 \"마련\"한다고만 나오고 운영시간·예약 방식 미확인",
+   "sourceUrl": "https://news.seoul.go.kr/economy/archives/571161"
+  },
+  {
+   "name": "D.M.C 당구장(월드컵북로44길 45 지하1층) 외 레인보우·공때리네·별당구장",
+   "reason": "인허가·지도 목록만 있고 현재 영업시간 미확인",
+   "sourceUrl": "https://udb.kr/local/6743866"
+  },
+  {
+   "name": "북바이북 상암(서점)",
+   "reason": "영업시간 정보가 2018년 4월 기준, 현재 영업 미확인",
+   "sourceUrl": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=b7f16daa-e051-4213-8d6d-c1b816c86bcc"
+  },
+  {
+   "name": "만화카페(누리꿈몰 마나배달)",
+   "reason": "2016년 블로그만 있고 현재 영업 미확인",
+   "sourceUrl": "https://m.blog.naver.com/short-girls2/220653014530"
+  },
+  {
+   "name": "방탈출·보드게임카페·코인노래방·탁구·스크린야구 (상암 일대)",
+   "reason": "검색에서 영업 확인되는 상암 매장을 찾지 못함(방탈출은 홍대 매장만 확인). 없다는 뜻은 아님",
+   "sourceUrl": ""
+  },
+  {
+   "name": "맹꽁이전기차를 이용한 노을공원 코스",
+   "reason": "노을공원 개방시간이 출처마다 다름(visitseoul 05:00~20:00 일출~일몰 vs 공식 표 21:00). 코스로 만들지 않고 노트에만 표기",
+   "sourceUrl": "https://korean.visitseoul.net/nature/%EB%85%B8%EC%9D%84%EA%B3%B5%EC%9B%90/KOP027691"
+  },
+  {
+   "name": "롯데시네마 누리꿈(폐점), MBC 도보관광(3인 이상 예약제, 평일), 디지털파빌리온 한산 VR쇼(11/27 종료)",
+   "reason": "이전 조사에서 제외 또는 해당 없음",
+   "sourceUrl": "https://korean.visitseoul.net/etc-area/MBC/KOPnw1hit"
+  }
+ ],
+ "notes": [
+  "minutes·walkMin은 직선×1.3÷70m/분 추정이며 앱에서 OSRM 결과로 덮어쓸 수 있음. 좌표 대부분은 OSM Nominatim 지오코딩(coordinatesEstimated=true).",
+  "일요일(오늘)·월요일은 한국영상자료원(박물관·KOFA·영상도서관)과 디지털파빌리온 XR쇼룸이 쉬는 날. 오늘 열린 실내: 서울에너지드림센터(화~일), 문화비축기지 야외, 메가박스, 풋볼팬타지움(화~일), 서울함공원(화~일).",
+  "12월부터 전기차 운행이 10~18시로 단축되어 일몰(17:15) 감상용 하늘공원은 도보로만 가능, 야간엔 출입 통제.",
+  "옥토버페스트 크리스마스 마켓 종료일은 보도마다 12/20과 12/25로 달라, 총 10회 기준으로 주말 8일+12/24·25로 정리.",
+  "공원 개방시간은 서울시 공식 표(21:00)와 일부 자료가 달라 앱에 \"하늘·노을공원은 일찍 닫는 경우가 있어 확인 필요\" 문구를 권장.",
+  "PlacesSearch(cursor.concierge)는 이 환경에 설치된 커넥터에 없어 사용하지 못함. WebSearch/WebFetch/Nominatim으로 대체.",
+  "상암 지역 방탈출·보드게임카페·만화카페·코인노래방·탁구·스크린야구는 영업이 확인되는 곳을 찾지 못해 skipped에 사유 기록."
+ ]
+}
