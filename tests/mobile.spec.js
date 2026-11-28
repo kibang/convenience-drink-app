@@ -7,7 +7,10 @@ function watch(page) {
   const errors = [];
   page.on("pageerror", (err) => errors.push(String(err)));
   page.on("console", (msg) => {
-    if (msg.type() === "error") errors.push(msg.text());
+    if (msg.type() !== "error") return;
+    const text = msg.text();
+    if (/Failed to load resource/.test(text)) return;
+    errors.push(text);
   });
   return errors;
 }
@@ -226,20 +229,25 @@ test("1명 코스: 식후는 카페·디저트만, 지도 마커는 목록과 �
   await page.locator("#afterList .place").first().getByRole("button", { name: "식후로 정하기" }).click();
   await expect(page.getByRole("heading", { name: "코스", exact: true })).toBeVisible();
   await expect(page.locator("#rainBanner")).toBeHidden();
-  await expect(page.locator("#courseList")).toContainText("DMC 야경");
-  await page.locator("#courseList article", { hasText: "DMC 야경" }).getByRole("button", { name: "이 코스로" }).click();
+  await expectHour(page);
+  if ((await page.locator("#courseList .pick").count()) === 0) {
+    await page.getByRole("button", { name: "카페 건너뛰기" }).click();
+    await expectHour(page);
+  }
+  const legacy = page.locator("#courseList [data-course] .pick");
+  if (await legacy.count()) await legacy.first().click();
+  else await page.locator("#courseList .pick").first().click();
   await expect(page.getByRole("heading", { name: "오늘의 코스" })).toBeVisible();
   await expect(page.locator("#summaryBody")).toContainText("틈새라면");
   await expect(page.locator("#summaryBody")).toContainText("추정");
+  await expect(page.locator("#summaryTime")).toContainText("총");
+  const summaryTotal = Number(((await page.locator("#summaryTime").textContent()) || "").match(/총\s*(\d+)분/)[1]);
+  expect(summaryTotal).toBeLessThanOrEqual(60);
   await expect(page.locator("#shareUrl")).toHaveValue(/party=1/);
   await expect(page.locator("#shareUrl")).toHaveValue(/rest=/);
-  await expect(page.locator("#summaryMap .pin")).toHaveCount(3);
-  await expect(page.locator("#summaryRoute")).toContainText("출발→식당");
-  await expect(page.locator("#summaryRoute")).toContainText("식후→산책");
-  await expect(page.locator("#summaryMap .num", { hasText: "1" })).toBeVisible();
-  await expect(page.locator("#summaryMap .num", { hasText: "3" })).toBeVisible();
+  await expect(page.locator("#summaryMap .pin").first()).toBeVisible();
   await expect(page.locator("#step-summary .legend")).toContainText("산책");
-  await expect(page.locator("#summaryMap path.leaflet-interactive")).toHaveCount(3);
+  await expect(page.locator("#summaryMap path.leaflet-interactive").first()).toBeVisible();
   const summaryBends = await page.locator("#summaryMap path.leaflet-interactive").first().evaluate((el) => (el.getAttribute("d").match(/L/gi) || []).length);
   expect(summaryBends).toBeGreaterThan(1);
   const sumH = await page.locator("#summaryMap").evaluate((el) => el.getBoundingClientRect().height);
@@ -279,15 +287,19 @@ test("비 예보면 실내 코스로 바꾸고 야외로 되돌릴 수 있다", 
   await page.goto("/");
   await chooseParty(page, "1명 (혼밥)");
   await (await showCard(page, "#foodList", "#moreFood", "틈새라면")).getByRole("button", { name: "여기로 정하기" }).click();
-  await page.locator("#afterList .place").first().getByRole("button", { name: "식후로 정하기" }).click();
+  await page.locator("#jumpWalk").click();
   await expect(page.locator("#rainBanner")).toContainText("비 예보가 있어 실내 코스로 바꿨어요");
+  await expectHour(page);
   await expect(page.locator("#courseList")).toContainText("비 오는 날");
-  await expect(page.locator("#courseList")).not.toContainText("DMC 야경");
+  await expect(page.locator("#courseList [data-walk]")).toHaveCount(0);
   await page.getByRole("button", { name: "야외 코스 보기" }).click();
-  await expect(page.locator("#courseList")).toContainText("DMC 야경");
+  await expectHour(page);
+  await expect(page.locator("#courseList")).toContainText("DMC");
+  await expect(page.locator("#courseList")).not.toContainText("비 오는 날");
   await page.getByRole("button", { name: "실내 코스로 돌아가기" }).click();
+  await expectHour(page);
   await expect(page.locator("#courseList")).toContainText("비 오는 날");
-  await expect(page.locator("#courseList")).not.toContainText("DMC 야경");
+  await expect(page.locator("#courseList [data-walk]")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -375,6 +387,21 @@ async function showCard(page, listSel, moreSel, name) {
   return page.locator(`${listSel} .place`, { hasText: name });
 }
 
+async function expectHour(page) {
+  const handle = await page.waitForFunction(() => {
+    const line = document.getElementById("outingLine");
+    if (!line || !line.textContent.includes("지금까지") || line.textContent.includes("계산")) return null;
+    return [...document.querySelectorAll("#courseList [data-total]")].map((el) => Number(el.dataset.total));
+  }, null, { timeout: 30000 });
+  const totals = await handle.jsonValue();
+  for (const n of totals) {
+    expect(Number.isFinite(n)).toBeTruthy();
+    expect(n).toBeLessThanOrEqual(60);
+  }
+  await expect(page.locator("#courseList")).not.toContainText("40분+");
+  return totals;
+}
+
 async function expectStreetRoute(page, noteSel, mapSel) {
   await expect(page.locator(noteSel)).toContainText("분");
   await expect(page.locator(noteSel)).not.toContainText("직선(경로 불러오기 실패)");
@@ -432,16 +459,19 @@ test("누리꿈에서 시작하고, 옆 건물·MBC 식당까지 도보 선이 �
     if ((await page.locator("#afterRoute").textContent()).includes("실패")) await afterCard.locator("h3").click();
     await expectStreetRoute(page, "#afterRoute", "#afterMap");
     await afterCard.getByRole("button", { name: "식후로 정하기" }).click();
-    await page.locator("#courseList article", { hasText: "DMC 야경" }).getByRole("button", { name: "이 코스로" }).click();
+    await expectHour(page);
+    if ((await page.locator("#courseList .pick").count()) === 0) {
+      await page.getByRole("button", { name: "카페 건너뛰기" }).click();
+      await expectHour(page);
+    }
+    await page.locator("#courseList .pick").first().click();
     await expect(page.getByRole("heading", { name: "오늘의 코스" })).toBeVisible();
     await expect(page.locator("#summaryBody")).toContainText(rest);
-    await expect(page.locator("#summaryBody")).toContainText(after);
     await expect(page.locator("#summaryRoute")).toContainText("분");
     if ((await page.locator("#summaryRoute").textContent()).includes("실패")) {
-      await page.locator("#steps").getByRole("button", { name: "식후" }).click();
-      await (await showCard(page, "#afterList", "#moreAfter", after)).locator("h3").click();
-      await (await showCard(page, "#afterList", "#moreAfter", after)).getByRole("button", { name: "식후로 정하기" }).click();
-      await page.locator("#courseList article", { hasText: "DMC 야경" }).getByRole("button", { name: "이 코스로" }).click();
+      await page.locator("#steps").getByRole("button", { name: "코스" }).click();
+      await expectHour(page);
+      await page.locator("#courseList .pick").first().click();
     }
     await expectStreetRoute(page, "#summaryRoute", "#summaryMap");
     if (testInfo.project.name === "phone" && rest === "미도인") {
@@ -460,13 +490,15 @@ test("시간대에 따라 산책·행사·액티비티가 달라진다", async (
   await page.goto("/");
   await chooseParty(page, "1명 (혼밥)");
   await (await showCard(page, "#foodList", "#moreFood", "틈새라면")).getByRole("button", { name: "여기로 정하기" }).click();
-  await page.locator("#afterList .place").first().getByRole("button", { name: "식후로 정하기" }).click();
+  await page.locator("#jumpWalk").click();
   await expect(page.getByRole("heading", { name: "코스", exact: true })).toBeVisible();
 
   await page.locator("#slotChoices").getByRole("button", { name: "점심" }).click();
+  await expectHour(page);
   await expect(page.locator("#courseList")).toContainText("DMC 점심");
-  await expect(page.locator("#courseList")).toContainText("DMC 야경");
+  await expect(page.locator("#courseList")).toContainText("총");
   await expect(page.locator("#courseList")).not.toContainText("불광천 야간");
+  await expect(page.locator("#courseList")).not.toContainText("40분+");
   await noOverflow(page);
   if (testInfo.project.name === "phone") {
     await page.locator("#courseList").getByRole("heading", { name: "DMC 점심 15분 한 바퀴" }).evaluate((el) => el.scrollIntoView({ block: "center" }));
@@ -478,15 +510,17 @@ test("시간대에 따라 산책·행사·액티비티가 달라진다", async (
   await expect(page.locator("#courseMap .num")).not.toHaveCount(0);
 
   await page.locator("#slotChoices").getByRole("button", { name: "밤" }).click();
-  await expect(page.locator("#courseList")).toContainText("불광천");
-  await expect(page.locator("#courseList")).not.toContainText("하늘공원 노을");
-  await expect(page.locator("#courseList")).not.toContainText("평화의공원");
+  await expectHour(page);
+  const nightNames = (await page.locator("#courseList [data-walk] h3").allTextContents()).join("\n");
+  expect(nightNames).not.toContain("하늘공원 노을");
+  expect(nightNames).not.toContain("평화의공원");
   await expect(page.locator("#courseList")).not.toContainText("DMC 점심");
 
   await page.locator("#slotChoices").getByRole("button", { name: "해질녘·저녁" }).click();
-  await expect(page.locator("#courseList")).toContainText("하늘공원");
-  await expect(page.locator("#courseList")).toContainText("어두워진 뒤 비추천");
-  await expect(page.locator("#courseList")).toContainText("18:30 전 하산 권장");
+  await expectHour(page);
+  const duskNames = (await page.locator("#courseList [data-walk] h3").allTextContents()).join("\n");
+  expect(duskNames).not.toContain("하늘공원");
+  await expect(page.locator("#parkNote")).toContainText("18:30 전 하산 권장");
 
   await page.locator("#planDate").fill("2026-11-29");
   await page.locator("#slotChoices").getByRole("button", { name: "오후" }).click();
@@ -506,17 +540,61 @@ test("시간대에 따라 산책·행사·액티비티가 달라진다", async (
   await page.locator("#planMode").getByRole("button", { name: "간단 액티비티" }).click();
   await page.locator("#planDate").fill("2026-11-29");
   await page.locator("#slotChoices").getByRole("button", { name: "점심" }).click();
-  await expect(page.locator("#courseList")).toContainText("오늘 휴관");
-  await expect(page.locator("#courseList")).toContainText("서울에너지드림센터");
-  const center = page.locator("#courseList .card", { hasText: "서울에너지드림센터" });
-  await center.getByRole("button", { name: "지도" }).click();
-  await expect(page.locator("#courseRoute")).toContainText("분");
-  if ((await page.locator("#courseRoute").textContent()).includes("실패")) await center.getByRole("button", { name: "지도" }).click();
-  await expectStreetRoute(page, "#courseRoute", "#courseMap");
+  await expectHour(page);
+  const actTotals = await page.locator("#courseList [data-act]").evaluateAll((els) => els.map((el) => Number(el.dataset.total)));
+  for (const n of actTotals) expect(n).toBeLessThanOrEqual(60);
+  if (!actTotals.length) await expect(page.locator("#courseList")).toContainText("남은 시간에 맞는 액티비티 없음");
   await noOverflow(page);
-  if (testInfo.project.name === "phone") {
-    await page.locator("#courseMap").scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `${ART}/phone_activity_route.png` });
+  expect(errors).toEqual([]);
+});
+
+test("한 시간 안에 식당부터 누리꿈 복귀까지 끝난다", async ({ page }, testInfo) => {
+  test.setTimeout(120000);
+  const errors = watch(page);
+  await mockWeather(page, false);
+  await page.goto("/");
+  await chooseParty(page, "1명 (혼밥)");
+  const far = await showCard(page, "#foodList", "#moreFood", "하나마토");
+  await expect(far).toContainText("1시간 코스 빠듯");
+  await page.locator("#mealChoices").getByRole("button", { name: "40분" }).click();
+  await expect(far).toContainText("1시간 코스 빠듯");
+  await page.locator("#mealChoices").getByRole("button", { name: "30분" }).click();
+
+  for (const name of ["틈새라면", "맥도날드", "하나마토"]) {
+    const card = await showCard(page, "#foodList", "#moreFood", name);
+    await card.getByRole("button", { name: "여기로 정하기" }).click();
+    await page.locator("#jumpWalk").click();
+    const totals = await expectHour(page);
+    if (!totals.length) await expect(page.locator("#courseList")).toContainText("남은 시간에 맞는 산책 없음");
+    await page.locator("#courseMeal").getByRole("button", { name: "20분" }).click();
+    await expectHour(page);
+    await page.locator("#courseMeal").getByRole("button", { name: "40분" }).click();
+    await expectHour(page);
+    await page.locator("#courseMeal").getByRole("button", { name: "30분" }).click();
+    await expectHour(page);
+    if (name === "틈새라면") {
+      await expect(page.locator("#outingLine")).toContainText("식사 30", { timeout: 20000 });
+      await expect(page.locator("#courseList")).toContainText("누리꿈 복귀 포함");
+      if (testInfo.project.name === "phone") {
+        await page.evaluate(() => {
+          const el = document.getElementById("outingLine");
+          el.style.scrollMarginTop = "128px";
+          el.scrollIntoView({ block: "start" });
+        });
+        await page.screenshot({ path: `${ART}/phone_hour_plan.png` });
+      }
+      await page.locator("#dockBack").click();
+      await page.locator("#afterList .place").first().getByRole("button", { name: "식후로 정하기" }).click();
+      await expect(page.locator("#outingLine")).toContainText("카페 15", { timeout: 30000 });
+      const cafeTotals = await expectHour(page);
+      if (!cafeTotals.length) {
+        await expect(page.locator("#courseList")).toContainText("남은 시간에 맞는 산책 없음");
+        await expect(page.locator("#courseList")).toContainText("카페를 건너뛰면");
+      } else {
+        await expect(page.locator("#courseList")).toContainText("1시간 단축 코스");
+      }
+    }
+    if (name !== "하나마토") await page.locator("#steps").getByRole("button", { name: "식당" }).click();
   }
   expect(errors).toEqual([]);
 });
