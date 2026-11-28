@@ -354,6 +354,8 @@ function go(step,resetAfter){
 }
 function paintOrigin(){
  document.getElementById("originLabel").textContent=`출발: ${state.origin.name} · ${state.origin.address||""} (${state.origin.lat.toFixed(4)}, ${state.origin.lng.toFixed(4)})`;
+ const sel=document.getElementById("preset");
+ if(sel&&Math.abs(state.origin.lat-37.5795)<0.0002&&Math.abs(state.origin.lng-126.889)<0.0002)sel.value="37.5795,126.889";
 }
 function setOrigin(lat,lng,name,address){
  state.origin={name,address:address||"",lat,lng};
@@ -554,13 +556,27 @@ function legKey(a,b){
  const f=n=>Number(n).toFixed(5);
  return `${f(a.lat)},${f(a.lng)}>${f(b.lat)},${f(b.lng)}`;
 }
-async function footLeg(a,b){
- const key=legKey(a,b);
- if(routeCache.has(key))return routeCache.get(key);
- const straightM=Math.round(hav(a.lat,a.lng,b.lat,b.lng));
- const straight={ok:false,coords:[[a.lat,a.lng],[b.lat,b.lng]],meters:straightM,minutes:walkMinFrom(straightM)};
+const WALK_DOORS=[
+ {lat:37.5795,lng:126.889},
+ {lat:37.5801,lng:126.88898},
+ {lat:37.58091,lng:126.8917},
+ {lat:37.58151,lng:126.89005}
+];
+function snapPoint(p){
+ let best=null,bestD=1e9;
+ for(const d of WALK_DOORS){
+  const m=hav(p.lat,p.lng,d.lat,d.lng);
+  if(m<bestD){bestD=m;best=d}
+ }
+ if(best&&bestD>25&&bestD<80)return best;
+ const o=WALK_DOORS[0];
+ const dist=hav(p.lat,p.lng,o.lat,o.lng)||1;
+ const t=Math.min(40,dist*0.45)/dist;
+ return {lat:p.lat+(o.lat-p.lat)*t,lng:p.lng+(o.lng-p.lng)*t};
+}
+async function askFoot(a,b){
  const ctrl=new AbortController();
- const timer=setTimeout(()=>ctrl.abort(),8000);
+ const timer=setTimeout(()=>ctrl.abort(),12000);
  try{
   const url=`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`;
   const res=await fetch(url,{signal:ctrl.signal});
@@ -569,13 +585,30 @@ async function footLeg(a,b){
   const route=j.routes&&j.routes[0];
   const coords=route&&route.geometry&&route.geometry.coordinates;
   if(!coords||coords.length<2)throw new Error("empty");
-  const leg={ok:true,coords:coords.map(([lng,lat])=>[lat,lng]),meters:Math.round(route.distance),minutes:Math.max(1,Math.round(route.duration/60))};
-  routeCache.set(key,leg);
-  return leg;
+  return {ok:true,coords:coords.map(([lng,lat])=>[lat,lng]),meters:Math.round(route.distance),minutes:Math.max(1,Math.round(route.duration/60))};
  }catch(e){
-  routeCache.set(key,straight);
-  return straight;
+  return null;
  }finally{clearTimeout(timer)}
+}
+async function footLeg(a,b){
+ const key=legKey(a,b);
+ if(routeCache.has(key))return routeCache.get(key);
+ let leg=await askFoot(a,b);
+ if(!leg)leg=await askFoot(a,b);
+ if(!leg){
+  const sa=snapPoint(a), sb=snapPoint(b);
+  const snapped=await askFoot(sa,sb);
+  if(snapped){
+   snapped.coords=[[a.lat,a.lng],...snapped.coords,[b.lat,b.lng]];
+   leg=snapped;
+  }
+ }
+ if(!leg){
+  const straightM=Math.round(hav(a.lat,a.lng,b.lat,b.lng));
+  return {ok:false,coords:[[a.lat,a.lng],[b.lat,b.lng]],meters:straightM,minutes:walkMinFrom(straightM)};
+ }
+ routeCache.set(key,leg);
+ return leg;
 }
 function routeNote(id){return document.getElementById(id==="map"?"mapRoute":id==="afterMap"?"afterRoute":"summaryRoute")}
 const ROUTE_COLORS=["#1d4ed8","#15803d","#b45309"];
@@ -596,7 +629,8 @@ async function drawRoutes(id,legs){
  const note=routeNote(id);
  if(!legs||!legs.length){if(note)note.textContent="";return []}
  if(note)note.textContent="길 찾는 중…";
- const results=await Promise.all(legs.map(leg=>footLeg(leg.a,leg.b)));
+ const results=[];
+ for(const leg of legs)results.push(await footLeg(leg.a,leg.b));
  if(!maps[id]||maps[id]!==rec||rec.routeSeq!==seq)return results;
  rec.routeLayer.clearLayers();
  results.forEach((leg,i)=>{
@@ -713,7 +747,12 @@ window.addEventListener("resize",()=>{
 async function loadOsm(){
  if(!state.osmR){const r=await fetch("restaurants.json");state.osmR=await r.json()}
 }
+const FOOD_FROM={"한식":"han","일식":"jp","중식":"cn","양식":"west","분식":"snack","고기·구이":"meat","면·라멘":"noodle","패스트푸드":"fast","기타":"other","아시아":"noodle","베트남":"noodle"};
 function foodKeys(p){
+ if(Array.isArray(p.foodTypes)&&p.foodTypes.length){
+  const keys=[...new Set(p.foodTypes.map(t=>FOOD_FROM[t]).filter(Boolean))];
+  if(keys.length)return keys;
+ }
  const c=p.category||"";
  if(!c)return ["other"];
  if(/푸드코트/.test(c)){
@@ -737,13 +776,17 @@ function foodKeys(p){
  return keys;
 }
 function hallInfo(p){
+ const take=/포장|배달|테이크아웃/.test(p.notes||"");
+ if(p.hall===true)return {hall:"yes",estimated:/홀[^.\n]{0,16}추정/.test(p.notes||""),take};
+ if(p.hall===null)return {hall:"unknown",estimated:false,take};
  const takeTag=String(p.takeaway??"").toLowerCase();
  const seatTag=String(p.indoor_seating??p.indoorSeating??"").toLowerCase();
- let hall="unknown", estimated=false, take=takeTag==="yes"||takeTag==="only";
+ let hall="unknown", estimated=false;
+ let takeaway=take||takeTag==="yes"||takeTag==="only";
  if(takeTag==="only"){hall="takeaway";estimated=p.src==="osm"}
  if(seatTag==="yes"&&hall!=="takeaway"){hall="yes";estimated=true}
- if(seatTag==="no"&&take)hall="takeaway";
- if(/포장|배달|테이크아웃/.test(p.notes||""))take=true;
+ if(seatTag==="no"&&takeaway)hall="takeaway";
+ if(/포장|배달|테이크아웃/.test(p.notes||""))takeaway=true;
  if(hall==="unknown"){
   const blob=`${p.category||""}\n${p.notes||""}`.replace(/캐치테이블/g,"");
   if(/인석|좌석|다찌|룸|테이블|단체석|혼밥석|소파|\d+\s*석/.test(blob))hall="yes";
@@ -752,7 +795,7 @@ function hallInfo(p){
    estimated=true;
   }else if(/혼밥|회식|예약|데이트|모임/.test(p.notes||"")){hall="maybe";estimated=true}
  }
- return {hall,estimated,take};
+ return {hall,estimated,take:takeaway};
 }
 function hallLabel(p){
  const h=hallInfo(p);

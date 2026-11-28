@@ -378,10 +378,10 @@
       ],
       "lat": 37.57982,
       "lng": 126.89159,
-      "address": "MBC몰 2층",
+      "address": "서울 마포구 성암로 255 MBC Mall Plaza 2층",
       "hours": "확인 필요",
       "sourceUrl": "https://www.diningcode.com/profile.php?rid=7SYsLtEOHKaU",
-      "notes": "방문목적에 데이트·식사모임·회식. '모임에서 다양한 메뉴'(2025-10 후기).",
+      "notes": "방문목적에 데이트·식사모임·회식. '모임에서 다양한 메뉴'(2025-10 후기). 공식 디렉터리: MBC Mall Plaza 2층, 전화 02-3151-0533. https://mbcmall.imbc.com/store/2532798_63703.html",
       "verifiedAt": "2026-11-27",
       "straightM": 231,
       "walkMin": 5,
@@ -468,7 +468,7 @@
       "address": "성암로 267 문화방송 지하1층 116호",
       "hours": "매일 11:00-21:30, L.O 21:00 (공식)",
       "sourceUrl": "https://gamagoll.com/store-detail.html?id=11",
-      "notes": "공식: 66석, 단체석, '비즈니스 식사·가족모임·회식'.",
+      "notes": "공식: 66석, 단체석, '비즈니스 식사·가족모임·회식'. 공식 디렉터리 상호는 가마골인어반, MBC Mall Park 지하1층, 전화 02-371-0014. https://mbcmall.imbc.com/store/2532665_63703.html",
       "verifiedAt": "2026-11-27",
       "straightM": 251,
       "walkMin": 5,
@@ -588,10 +588,10 @@
       ],
       "lat": 37.58057,
       "lng": 126.89065,
-      "address": "MBC 단지 내",
+      "address": "MBC Mall Park 1/2층",
       "hours": "확인 필요",
       "sourceUrl": "https://www.openstreetmap.org/node/13985939295",
-      "notes": "식후 커피. 좌석 규모 미확인.",
+      "notes": "식후 커피. 좌석 규모 미확인. 공식 위치는 MBC Mall Park 1/2층, 전화 02-376-8525. https://mbcmall.imbc.com/store/2532765_63703.html",
       "verifiedAt": "2026-11-27",
       "straightM": 188,
       "walkMin": 4
@@ -607,10 +607,10 @@
       ],
       "lat": 37.58091,
       "lng": 126.8917,
-      "address": "MBC 단지 인근",
+      "address": "MBC Mall Park 1층",
       "hours": "확인 필요",
       "sourceUrl": "https://www.openstreetmap.org/node/13985972801",
-      "notes": "프랜차이즈, 1인석·다인석 혼합(매장마다 다름).",
+      "notes": "프랜차이즈, 1인석·다인석 혼합(매장마다 다름). 공식 위치는 MBC Mall Park 1층, 전화 02-304-9987. https://mbcmall.imbc.com/store/2532801_63703.html",
       "verifiedAt": "2026-11-27",
       "straightM": 285,
       "walkMin": 6
@@ -707,10 +707,10 @@
       ],
       "lat": 37.5808,
       "lng": 126.89034,
-      "address": "MBC 단지(상암동 1603)",
+      "address": "MBC Mall Park 1층",
       "hours": "매일 11:00-21:00 (구글 지도 데이터 기준)",
       "sourceUrl": "https://exa.ai/library/places?ids=0py17xyg0bb%2Cjt9tpht7lm3%2C6bbsxy695yr%2C4j3l3f00y0k%2Cl65l0pkcwvn%2Cx5mfngf294n%2Ctp0pzwhy8bc%2Czkw9gsrdvkx%2C61273lkx4cb%2C91kn6sdnkwn",
-      "notes": "포장 디저트 위주.",
+      "notes": "포장 디저트 위주. 공식 위치는 MBC Mall Park 1층, 전화 070-7176-1961. https://mbcmall.imbc.com/store/2532758_63703.html",
       "verifiedAt": "2026-11-27",
       "straightM": 187,
       "walkMin": 4
@@ -1133,6 +1133,1037 @@
       "verifiedAt": "2026-11-27",
       "straightM": 541,
       "walkMin": 11
+    },
+    {
+      "name": "포36거리 상암",
+      "type": "restaurant",
+      "category": "베트남",
+      "foodTypes": [
+        "면·라멘"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.57912,
+      "lng": 126.89029,
+      "address": "서울 마포구 월드컵북로 396 누리꿈스퀘어 지하1층 B1079·1080호",
+      "hours": "월~목 11:00-15:00, 17:00-20:30 / 금·토 11:00-15:00 / 일 휴무 (구글 지도 기준, 확인 필요). 다른 2026-10 후기에는 월~토 11:00-20:30·브레이크 15:00-17:00으로 적혀 있음.",
+      "sourceUrl": "https://odgy.co.kr/places/TymlA9ML",
+      "notes": "베트남 쌀국수. 2026-10 후기: 테이블이 꽤 많아 혼밥하기 좋음(추정). 홀 좌석 있음.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 121,
+      "walkMin": 3,
+      "zone": "nurikkum_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "휴휴이탈리",
+      "type": "restaurant",
+      "category": "양식",
+      "foodTypes": [
+        "양식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.57941,
+      "lng": 126.89042,
+      "address": "서울 마포구 월드컵북로 396 누리꿈스퀘어 지하1층 B1044호",
+      "hours": "평일 11:00-21:00, 브레이크 15:00-17:00, 라스트오더 20:30. 주말 휴무 여부는 자료마다 다름(다이닝코드·2026-10 후기는 토·일 휴무, 구글은 월~토 영업·일 휴무) — 방문 전 확인 필요.",
+      "sourceUrl": "https://www.diningcode.com/profile.php?rid=nAS7amddVKWj",
+      "notes": "이탈리안 파스타·깔조네. 다이닝코드 태그 '혼밥'. 매장이 아주 크지는 않음(2026-10 후기). 구글 좌표 사용.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 125,
+      "walkMin": 3,
+      "zone": "nurikkum_b1"
+    },
+    {
+      "name": "식락",
+      "type": "restaurant",
+      "category": "일식",
+      "foodTypes": [
+        "일식"
+      ],
+      "partySizes": [
+        "1",
+        "2"
+      ],
+      "hall": true,
+      "lat": 37.57912,
+      "lng": 126.89029,
+      "address": "서울 마포구 월드컵북로 396 누리꿈스퀘어 지하1층 1024호",
+      "hours": "월~금 11:15-14:00 / 토·일 휴무 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://m.blog.naver.com/vifreeya/222974226665",
+      "notes": "연어·장어 덮밥. 구글에 영업 중으로 표시(평점 4.8/12). 2023 후기 기준 좌석 약 11석(바 9·2인 테이블)이라 1~2인에 적합(추정). 평일 점심만 영업.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 121,
+      "walkMin": 3,
+      "zone": "nurikkum_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "계근상 상암DMC점",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": null,
+      "lat": 37.57912,
+      "lng": 126.89029,
+      "address": "서울 마포구 월드컵북로 396 누리꿈스퀘어 지하1층 B1061호",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://www.todaydata.co.kr/permits/d9a04ddd55b193b1f48d0666",
+      "notes": "2026-11-18 일반음식점(한식) 인허가. 개업한 지 얼마 되지 않아 실제 영업 여부·시간·홀 여부는 방문 전 확인 필요. 인원 적합은 미확인이라 1~4인을 추정으로만 넣음.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 121,
+      "walkMin": 3,
+      "zone": "nurikkum_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "본죽&비빔밥 상암DMC점",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "1",
+        "2"
+      ],
+      "hall": true,
+      "lat": 37.57912,
+      "lng": 126.89029,
+      "address": "서울 마포구 월드컵북로 396 누리꿈스퀘어 (상암동 1605, 지하로 안내됨)",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://odgy.co.kr/places/VgWsliH4",
+      "notes": "오디지 소개(조회 2026-07-13): 누리꿈스퀘어 지하, 포장 주문이 편함. 구글 영업 중(3.4/66). 홀·포장 모두 되는 것으로 보이나 좌석 규모는 미확인. 1~2인 추정.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 121,
+      "walkMin": 3,
+      "zone": "nurikkum_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "선린스시",
+      "type": "restaurant",
+      "category": "일식",
+      "foodTypes": [
+        "일식"
+      ],
+      "partySizes": [
+        "1",
+        "2"
+      ],
+      "hall": true,
+      "lat": 37.57912,
+      "lng": 126.89029,
+      "address": "서울 마포구 상암동 1605 누리꿈스퀘어 비1016호 (지하로 추정, 자료에 '1층 비1016호'로도 표기)",
+      "hours": "평일 11:00-20:30, 브레이크 14:00-17:00, 라스트오더 20:00 / 일요일·공휴일 휴무 (2026-03 소개, 확인 필요)",
+      "sourceUrl": "http://soonwidot.co.kr/rank/detail.php?id=19739298&rcid=662&stx=%EC%88%98%EC%83%89%EC%97%AD%EB%A7%9B%EC%A7%91",
+      "notes": "초밥. 층 표기가 자료마다 '비1016호'와 '1층'으로 갈려 지하 여부는 확인 필요. 전화 02-6953-7002 (같은 소개).",
+      "verifiedAt": "2026-11-29",
+      "straightM": 121,
+      "walkMin": 3,
+      "zone": "nurikkum_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "스시앤도시락",
+      "type": "restaurant",
+      "category": "일식",
+      "foodTypes": [
+        "일식"
+      ],
+      "partySizes": [
+        "1",
+        "2"
+      ],
+      "hall": null,
+      "lat": 37.57912,
+      "lng": 126.89029,
+      "address": "서울 마포구 월드컵북로 396 누리꿈스퀘어 B1034",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://local.netfilcker.com/building/1144012700102240003028899",
+      "notes": "구글에 영업 중으로 표시(평점 5.0/3, 표본 적음). 상가정보 2026-06-30에도 등록. 홀·인원 미확인.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 121,
+      "walkMin": 3,
+      "zone": "nurikkum_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "최선생마라탕",
+      "type": "restaurant",
+      "category": "중식",
+      "foodTypes": [
+        "중식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.57912,
+      "lng": 126.89029,
+      "address": "서울 마포구 월드컵북로 396 누리꿈스퀘어 지하1층 1022호",
+      "hours": "10:00-21:00, 일요일 휴무 (2023 후기, 확인 필요)",
+      "sourceUrl": "https://local.netfilcker.com/building/1144012700102240003028899",
+      "notes": "상가정보 2026-06-30 등록. 재료를 담아 조리하는 마라탕. 상세 영업시간은 최근 출처로 재확인하지 못함.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 121,
+      "walkMin": 3,
+      "zone": "nurikkum_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "바르다김선생 상암DMC점",
+      "type": "restaurant",
+      "category": "분식",
+      "foodTypes": [
+        "분식"
+      ],
+      "partySizes": [
+        "1",
+        "2"
+      ],
+      "hall": true,
+      "lat": 37.57912,
+      "lng": 126.89029,
+      "address": "서울 마포구 상암동 1605 누리꿈스퀘어",
+      "hours": "매일 10:00-21:30 (2026-03 소개, 확인 필요)",
+      "sourceUrl": "https://local.netfilcker.com/building/1144012700102240003028899",
+      "notes": "김밥 프랜차이즈. 상가정보 2026-06-30 및 2026-03 소개에 상암DMC점으로 등록. 정확한 호수는 미확인.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 121,
+      "walkMin": 3,
+      "zone": "nurikkum_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "개미집 상암점",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "2",
+        "3-4",
+        "5+"
+      ],
+      "hall": true,
+      "lat": 37.5797,
+      "lng": 126.8895,
+      "address": "서울 마포구 상암동 1605 누리꿈스퀘어 2층",
+      "hours": "영업시간 확인 필요 (구글에 24시간으로 떠 있으나 사무실 건물 식당이라 사실 여부는 확인 필요)",
+      "sourceUrl": "https://local.netfilcker.com/building/1144012700102240003028899",
+      "notes": "낙곱새. 구글 영업 중(4.3/164), 전화 010-6387-7174. 공유 메뉴라 2인 이상에 더 맞음(추정).",
+      "verifiedAt": "2026-11-29",
+      "straightM": 49,
+      "walkMin": 1,
+      "zone": "nurikkum_other",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "오한수우육면가 상암Sba점",
+      "type": "restaurant",
+      "category": "중식",
+      "foodTypes": [
+        "중식",
+        "면·라멘"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.580592,
+      "lng": 126.889613,
+      "address": "서울 마포구 월드컵북로 400 지하1층 (SBA·한국영상자료원 건물, 상암동 1602)",
+      "hours": "월~금 10:30-21:00, 라스트오더 20:30 / 토·일 휴무 (다이닝코드·소개 글 기준, 확인 필요)",
+      "sourceUrl": "https://www.diningcode.com/profile.php?rid=9Y4RqY27TYqd",
+      "notes": "누리꿈스퀘어(396)와 KGIT(402) 사이 건물 지하 식당가. 우육면. 전화 02-3152-5675. 구글 좌표 사용. KGIT점과 별도 지점.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 133,
+      "walkMin": 3,
+      "zone": "adjacent_b1"
+    },
+    {
+      "name": "만평우동 상암KGIT점",
+      "type": "restaurant",
+      "category": "일식",
+      "foodTypes": [
+        "일식",
+        "면·라멘"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.5801,
+      "lng": 126.88898,
+      "address": "서울 마포구 월드컵북로 402 KGIT센터 지하 푸드코트 113호",
+      "hours": "월~금 10:00-21:00 / 토·일 휴무 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://manpyeongudon.com/",
+      "notes": "우동·일식 정식. 푸드코트 좌석. 전화 02-6393-5454. 공식 사이트와 구글 좌표.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 67,
+      "walkMin": 2,
+      "zone": "adjacent_b1"
+    },
+    {
+      "name": "오한수우육면가 상암KGIT점",
+      "type": "restaurant",
+      "category": "중식",
+      "foodTypes": [
+        "중식",
+        "면·라멘"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.57979,
+      "lng": 126.88874,
+      "address": "서울 마포구 월드컵북로 402 KGIT센터",
+      "hours": "매일 11:00-22:00 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://exa.ai/library/places?ids=xdnkw9kpg0y%2C81d696tnt4d%2C0lylj60ghfp%2Cp6l4ynwtbbm%2Cw6nbhz2fxjn%2Cqz72wy8s0vz%2Cmp8w9375nb0%2C5ff3277p0r9%2Cj3m7cnj30zm%2Cr3vjytmwdl7",
+      "notes": "구글 영업 중(4.4/155). SBA점과 다른 지점. 좌표는 지도 목록 기준.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 39,
+      "walkMin": 1,
+      "zone": "adjacent_b1"
+    },
+    {
+      "name": "삿포로미소라멘 에이류테이",
+      "type": "restaurant",
+      "category": "면·라멘",
+      "foodTypes": [
+        "면·라멘",
+        "일식"
+      ],
+      "partySizes": [
+        "1",
+        "2"
+      ],
+      "hall": true,
+      "lat": 37.58019,
+      "lng": 126.88894,
+      "address": "서울 마포구 월드컵북로 402 KGIT센터",
+      "hours": "월·수·금 11:00-14:00 / 화·목 11:00-14:00, 17:00-19:30 / 토·일 휴무 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://exa.ai/library/places?ids=xdnkw9kpg0y%2C81d696tnt4d%2C0lylj60ghfp%2Cp6l4ynwtbbm%2Cw6nbhz2fxjn%2Cqz72wy8s0vz%2Cmp8w9375nb0%2C5ff3277p0r9%2Cj3m7cnj30zm%2Cr3vjytmwdl7",
+      "notes": "구글 상호 Sapporo Miso Ramen Eiryutei. 점심 위주, 일부 요일만 저녁. 좌석 규모 미확인.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 77,
+      "walkMin": 2,
+      "zone": "adjacent_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "무공돈까스 상암KGIT센터점",
+      "type": "restaurant",
+      "category": "일식",
+      "foodTypes": [
+        "일식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58015,
+      "lng": 126.88895,
+      "address": "서울 마포구 월드컵북로 402 KGIT센터",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://exa.ai/library/places?ids=xdnkw9kpg0y%2C81d696tnt4d%2C0lylj60ghfp%2Cp6l4ynwtbbm%2Cw6nbhz2fxjn%2Cqz72wy8s0vz%2Cmp8w9375nb0%2C5ff3277p0r9%2Cj3m7cnj30zm%2Cr3vjytmwdl7",
+      "notes": "구글에 돈까스 식당으로 등록·영업 중. 개별 영업시간은 이번 조사에서 확인하지 못함. 푸드코트 좌석으로 추정.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 72,
+      "walkMin": 2,
+      "zone": "adjacent_b1"
+    },
+    {
+      "name": "베이징",
+      "type": "restaurant",
+      "category": "중식",
+      "foodTypes": [
+        "중식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58006,
+      "lng": 126.889,
+      "address": "서울 마포구 월드컵북로 402 KGIT센터 지하1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://exa.ai/library/places?ids=xdnkw9kpg0y%2C81d696tnt4d%2C0lylj60ghfp%2Cp6l4ynwtbbm%2Cw6nbhz2fxjn%2Cqz72wy8s0vz%2Cmp8w9375nb0%2C5ff3277p0r9%2Cj3m7cnj30zm%2Cr3vjytmwdl7",
+      "notes": "KGIT 지하 중식 코너. 구글 영업 중(3.0/3, 표본 적음). 2023 후기에도 언급됐으나 메뉴·시간은 최근 출처로 재확인하지 못함.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 62,
+      "walkMin": 2,
+      "zone": "adjacent_b1"
+    },
+    {
+      "name": "김북순큰남비집 상암KGIT점",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58006,
+      "lng": 126.889,
+      "address": "서울 마포구 월드컵북로 402 KGIT센터 지층 B102호",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://exa.ai/library/places?ids=xdnkw9kpg0y%2C81d696tnt4d%2C0lylj60ghfp%2Cp6l4ynwtbbm%2Cw6nbhz2fxjn%2Cqz72wy8s0vz%2Cmp8w9375nb0%2C5ff3277p0r9%2Cj3m7cnj30zm%2Cr3vjytmwdl7",
+      "notes": "구글 영업 중(4.0/1, 표본 적음). 푸드코트 좌석으로 추정.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 62,
+      "walkMin": 2,
+      "zone": "adjacent_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "예순대국",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58019,
+      "lng": 126.88894,
+      "address": "서울 마포구 상암동 1601 KGIT교육연구센터 B1층 115호",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://exa.ai/library/places?ids=xdnkw9kpg0y%2C81d696tnt4d%2C0lylj60ghfp%2Cp6l4ynwtbbm%2Cw6nbhz2fxjn%2Cqz72wy8s0vz%2Cmp8w9375nb0%2C5ff3277p0r9%2Cj3m7cnj30zm%2Cr3vjytmwdl7",
+      "notes": "구글에 영업 중으로 표시. 상세 영업시간·메뉴는 확인하지 못함.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 77,
+      "walkMin": 2,
+      "zone": "adjacent_b1",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "류차이나",
+      "type": "restaurant",
+      "category": "중식",
+      "foodTypes": [
+        "중식"
+      ],
+      "partySizes": [
+        "2",
+        "3-4",
+        "5+"
+      ],
+      "hall": true,
+      "lat": 37.57975,
+      "lng": 126.88878,
+      "address": "서울 마포구 월드컵북로 402 KGIT빌딩 222호",
+      "hours": "매일 11:00-21:30 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://exa.ai/library/places?ids=xdnkw9kpg0y%2C81d696tnt4d%2C0lylj60ghfp%2Cp6l4ynwtbbm%2Cw6nbhz2fxjn%2Cqz72wy8s0vz%2Cmp8w9375nb0%2C5ff3277p0r9%2Cj3m7cnj30zm%2Cr3vjytmwdl7",
+      "notes": "KGIT 2층 중식당. 구글 영업 중(3.9/63). 전화 02-307-5077. 지하 푸드코트가 아님.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 34,
+      "walkMin": 1,
+      "zone": "adjacent_other"
+    },
+    {
+      "name": "기소야플러스 상암MBC점",
+      "type": "restaurant",
+      "category": "일식",
+      "foodTypes": [
+        "일식",
+        "면·라멘"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 지하1층",
+      "hours": "매일 11:30-22:00 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2531158_63703.html",
+      "notes": "공식 디렉터리 Asian Dining. 우동·소바·라멘·덮밥. 전화 02-303-9026. 구글 상호 기소야 상암MBC점(3.5/72).",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "더챠이",
+      "type": "restaurant",
+      "category": "중식",
+      "foodTypes": [
+        "중식"
+      ],
+      "partySizes": [
+        "2",
+        "3-4",
+        "5+"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 2층",
+      "hours": "매일 11:30-21:00 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532731_63703.html",
+      "notes": "공식 디렉터리. 전화 02-303-0838. 구글 상호 THE CHAI(3.6/74). 홀 식사.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "봉추찜닭 상암MBC점",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "2",
+        "3-4",
+        "5+"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 지하1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/3462040_63703.html",
+      "notes": "공식 디렉터리. 안동찜닭. 전화 02-3152-6981. 공유 메뉴라 2인 이상에 더 맞음(추정).",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "북창동순두부 상암MBC몰점",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58105,
+      "lng": 126.89106,
+      "address": "서울 마포구 성암로 267 문화방송 지하1층 B109호",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532564_63703.html",
+      "notes": "공식 디렉터리. 전화 02-303-9993. 구글 영업 중(4.6/5).",
+      "verifiedAt": "2026-11-29",
+      "straightM": 250,
+      "walkMin": 5,
+      "zone": "mbc_building"
+    },
+    {
+      "name": "브라운돈까스 상암MBC몰점",
+      "type": "restaurant",
+      "category": "일식",
+      "foodTypes": [
+        "일식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58088,
+      "lng": 126.8903,
+      "address": "서울 마포구 상암동 1603 MBC몰 파크 지하1층 B113호",
+      "hours": "매일 11:30-21:00 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532662_63703.html",
+      "notes": "공식 디렉터리. 전화 02-304-2366. 구글 영업 중(3.7/39).",
+      "verifiedAt": "2026-11-29",
+      "straightM": 191,
+      "walkMin": 4,
+      "zone": "mbc_building"
+    },
+    {
+      "name": "순대실록 상암MBC점",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 지하1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532640_63703.html",
+      "notes": "공식 디렉터리. 전화 02-303-4220. 구글에 영업 중으로 표시.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "용무있습니까 상암점",
+      "type": "restaurant",
+      "category": "중식",
+      "foodTypes": [
+        "중식",
+        "면·라멘"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 지하1층 B117호",
+      "hours": "월~토 11:00-21:00, 라스트오더 20:20 / 일 휴무 (다이닝코드 기준, 확인 필요)",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2536244_63703.html",
+      "notes": "공식 디렉터리. 짜장·짬뽕. 전화 02-373-1117. 다이닝코드 태그 '혼밥·칸막이'.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "이여곰탕 상암MBC몰점",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 지하1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532703_63703.html",
+      "notes": "공식 디렉터리. 전화 0507-1436-8058.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "제주은희네해장국 상암MBC점",
+      "type": "restaurant",
+      "category": "한식",
+      "foodTypes": [
+        "한식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 지하1층 (상암동 1603)",
+      "hours": "월~금 08:00-15:00, 17:00-21:00 / 토 08:00-15:00 / 일 휴무 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532659_63703.html",
+      "notes": "공식 디렉터리. 전화 02-304-8224. 구글 영업 중(4.4/56). 아침·점심 해장에 적합.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "코코이찌방야 상암MBC점",
+      "type": "restaurant",
+      "category": "일식",
+      "foodTypes": [
+        "일식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4",
+        "5+"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC 신사옥 지하1층 (MBC몰 파크)",
+      "hours": "11:00-21:00, 라스트오더 20:20 (공식 매장 안내, 확인 필요)",
+      "sourceUrl": "https://m.cocoichibanya.co.kr/customercenter/show_shop?strSeq=16",
+      "notes": "공식 브랜드 매장 안내: 70석, 예약 불가, 무료주차. 전화 02-304-5514. MBC 공식 디렉터리에도 있음.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "쿠차라 상암MBC몰점",
+      "type": "restaurant",
+      "category": "양식",
+      "foodTypes": [
+        "양식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 문화방송 1층 101-2호 (MBC몰 파크 1층)",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/3899419_63703.html",
+      "notes": "공식 디렉터리: Park 1층. 멕시칸. 전화 02-302-2155. 2025-10 개업(행정 인허가, 2026-11-20 기준 자료).",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "하노이의아침 상암점",
+      "type": "restaurant",
+      "category": "베트남",
+      "foodTypes": [
+        "면·라멘"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58071,
+      "lng": 126.8905,
+      "address": "서울 마포구 성암로 267 방송센터 206호 MBC몰 파크 2층",
+      "hours": "매일 11:00-23:00 (구글 지도 기준, 확인 필요)",
+      "sourceUrl": "https://mbcmall.imbc.com/store/3458211_63703.html",
+      "notes": "공식 디렉터리. 베트남 음식. 전화 02-363-8839. 구글 영업 중(3.7/140). foodTypes는 앱 필터에 맞게 면·라멘으로 넣었고, 가능하면 '아시아' 종류를 추가해도 됨.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 188,
+      "walkMin": 4,
+      "zone": "mbc_building"
+    },
+    {
+      "name": "맘스터치 상암MBC점",
+      "type": "restaurant",
+      "category": "패스트푸드",
+      "foodTypes": [
+        "패스트푸드"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532764_63703.html",
+      "notes": "공식 디렉터리 Western Dining. 전화 02-304-2626.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "미도인 상암MBC점",
+      "type": "restaurant",
+      "category": "양식",
+      "foodTypes": [
+        "양식"
+      ],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58117,
+      "lng": 126.89078,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 지하1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532563_63703.html",
+      "notes": "공식 디렉터리. 가정식 스테이크. 구글 영업 중(4.9/47).",
+      "verifiedAt": "2026-11-29",
+      "straightM": 243,
+      "walkMin": 5,
+      "zone": "mbc_building"
+    },
+    {
+      "name": "퀴즈노스 상암MBC점",
+      "type": "restaurant",
+      "category": "패스트푸드",
+      "foodTypes": [
+        "패스트푸드"
+      ],
+      "partySizes": [
+        "1",
+        "2"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532759_63703.html",
+      "notes": "공식 디렉터리에는 Coffee & Dessert로 분류돼 있으나 샌드위치 매장이라 식당(패스트푸드)으로 넣음. 전화 02-307-0626. 식후로 두어도 됨.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "탭샵바 상암MBC점",
+      "type": "restaurant",
+      "category": "양식",
+      "foodTypes": [
+        "양식"
+      ],
+      "partySizes": [
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58151,
+      "lng": 126.89005,
+      "address": "서울 마포구 성암로 255 MBC몰 플라자 1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/3900266_63703.html",
+      "notes": "공식 디렉터리 Western Dining. 와인 탭·페어링 음식. 전화 070-8868-0267. MBC 옆 블록(플라자). 좌표는 플라자 건물 추정.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 241,
+      "walkMin": 5,
+      "zone": "mbc_next_block",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "리사르 커피 상암MBC점",
+      "type": "cafe",
+      "category": "카페",
+      "foodTypes": [],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/3892844_63703.html",
+      "notes": "공식 디렉터리 Coffee & Dessert. 식후 커피.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "잠바 상암MBC점",
+      "type": "cafe",
+      "category": "카페",
+      "foodTypes": [],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532750_63703.html",
+      "notes": "공식 디렉터리. 주스·스무디 매장으로 알려짐(메뉴는 미확인). 전화 02-372-0709.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "커피베르비에 상암MBC점",
+      "type": "cafe",
+      "category": "카페",
+      "foodTypes": [],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 지하1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/3466136_63703.html",
+      "notes": "공식 디렉터리. 식당가와 같은 지하라 비 오는 날 식후 동선에 유리. 전화 02-303-2730.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "투썸플레이스 상암MBC점",
+      "type": "cafe",
+      "category": "카페",
+      "foodTypes": [],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/3522516_63703.html",
+      "notes": "공식 디렉터리 전화는 02-302-2388. 구글에는 같은 주소에 02-371-5550, 평일 07:00-23:00 등으로 다른 정보가 있어 영업시간은 방문 전 확인 필요. 전화 02-302-2388.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "팀홀튼 상암MBC점",
+      "type": "cafe",
+      "category": "카페",
+      "foodTypes": [],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/3892565_63703.html",
+      "notes": "공식 디렉터리. 전화 070-7450-1018.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
+    },
+    {
+      "name": "파리바게뜨 상암MBC점",
+      "type": "dessert",
+      "category": "베이커리",
+      "foodTypes": [],
+      "partySizes": [
+        "1",
+        "2",
+        "3-4"
+      ],
+      "hall": true,
+      "lat": 37.58108,
+      "lng": 126.891,
+      "address": "서울 마포구 성암로 267 MBC몰 파크 1층",
+      "hours": "영업시간 확인 필요",
+      "sourceUrl": "https://mbcmall.imbc.com/store/2532752_63703.html",
+      "notes": "공식 디렉터리. 식후 빵·디저트. 전화 02-302-6550.",
+      "verifiedAt": "2026-11-29",
+      "straightM": 248,
+      "walkMin": 5,
+      "zone": "mbc_building",
+      "coordinatesEstimated": true,
+      "latlngNote": "좌표는 건물 위치 추정입니다."
     }
   ],
   "routes": [

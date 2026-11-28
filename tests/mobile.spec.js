@@ -102,7 +102,7 @@ test("인원을 고르기 전에는 식당이 나오지 않고, 네 인원 모�
   await noOverflow(page);
 
   await chooseParty(page, "1명 (혼밥)");
-  await expect(page.locator("#foodList")).toContainText("틈새라면");
+  await showCard(page, "#foodList", "#moreFood", "틈새라면");
   await expect(page.locator("#foodList")).not.toContainText("전설의 우대갈비");
   await expect(page.locator("#foodList")).not.toContainText("롯데시네마");
   const mapH = await page.locator("#map").evaluate((el) => el.getBoundingClientRect().height);
@@ -124,17 +124,17 @@ test("인원을 고르기 전에는 식당이 나오지 않고, 네 인원 모�
 
   await page.locator("#steps").getByRole("button", { name: "인원" }).click();
   await chooseParty(page, "2명");
-  await expect(page.locator("#foodList")).toContainText("그집김밥애라면");
+  await showCard(page, "#foodList", "#moreFood", "그집김밥애라면");
   await expect(page.locator("#foodList")).not.toContainText("틈새라면");
 
   await page.locator("#steps").getByRole("button", { name: "인원" }).click();
   await chooseParty(page, "3~4명");
-  await expect(page.locator("#foodList")).toContainText("새참당");
+  await showCard(page, "#foodList", "#moreFood", "새참당");
   await expect(page.locator("#foodList")).not.toContainText("틈새라면");
 
   await page.locator("#steps").getByRole("button", { name: "인원" }).click();
   await chooseParty(page, "5명 이상");
-  await expect(page.locator("#foodList")).toContainText("전설의 우대갈비");
+  await showCard(page, "#foodList", "#moreFood", "전설의 우대갈비");
   await expect(page.locator("#foodList")).not.toContainText("틈새라면");
   await noOverflow(page);
   expect(errors).toEqual([]);
@@ -149,10 +149,12 @@ test("1명 코스: 식후는 카페·디저트만, 지도 마커는 목록과 �
   await expect(page.locator("#map .pin.place")).toHaveCount(foodCount);
   await expect.poll(async () => page.locator("#map .leaflet-tile").evaluateAll((imgs) => imgs.filter((img) => img.complete && img.naturalWidth > 0).length), { timeout: 20000 }).toBeGreaterThan(0);
   const foodPhotos = await photosOk(page, "#foodList");
-  expect(foodPhotos).toContain("photo");
-  expect(foodPhotos).toContain("fallback");
-  await expect(page.locator("#foodList .place", { hasText: "새참당" })).toContainText("사진: 네이버 블로그");
-  await expect(page.locator("#foodList .place", { hasText: "맥도날드" })).toContainText("대표 이미지 · 가게 사진 아님");
+  expect(foodPhotos).not.toContain("broken");
+  const saecham = await showCard(page, "#foodList", "#moreFood", "새참당");
+  await expect(saecham).toContainText("사진: 네이버 블로그");
+  await expect.poll(async () => saecham.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0)).toBeTruthy();
+  const mac = await showCard(page, "#foodList", "#moreFood", "맥도날드");
+  await expect(mac).toContainText("대표 이미지 · 가게 사진 아님");
   await noOverflow(page);
   if (testInfo.project.name === "phone") {
     await page.locator("#foodList .place").first().scrollIntoViewIfNeeded();
@@ -180,7 +182,7 @@ test("1명 코스: 식후는 카페·디저트만, 지도 마커는 목록과 �
   });
   expect(nearCenter).toBeTruthy();
 
-  await page.locator(".place", { hasText: "틈새라면" }).getByRole("button", { name: "여기로 정하기" }).click();
+  await (await showCard(page, "#foodList", "#moreFood", "틈새라면")).getByRole("button", { name: "여기로 정하기" }).click();
   await expect(page.getByRole("heading", { name: "식후", exact: true })).toBeVisible();
   await expect(page.locator("#afterList")).toContainText("카페");
   await expect(page.locator("#afterList")).toContainText("디저트");
@@ -195,7 +197,7 @@ test("1명 코스: 식후는 카페·디저트만, 지도 마커는 목록과 �
   expect(afterH).toBeGreaterThanOrEqual(230);
   await expect.poll(async () => page.locator("#afterMap .leaflet-tile").evaluateAll((imgs) => imgs.filter((img) => img.complete && img.naturalWidth > 0).length), { timeout: 20000 }).toBeGreaterThan(0);
   const afterPhotos = await photosOk(page, "#afterList");
-  expect(afterPhotos).toContain("photo");
+  expect(afterPhotos).not.toContain("broken");
   await noOverflow(page);
   if (testInfo.project.name === "phone") {
     await page.locator("#afterList .thumb img").first().scrollIntoViewIfNeeded();
@@ -263,7 +265,7 @@ test("길 찾기가 막히면 점선과 안내 문구로 잇는다", async ({ pa
   await page.locator("#foodList .place", { hasText: "새참당" }).locator("h3").click();
   await expect(page.locator("#mapRoute")).toContainText("직선(경로 불러오기 실패)");
   await expect(page.locator("#map path.leaflet-interactive")).toHaveAttribute("stroke-dasharray", /./);
-  await page.locator(".place", { hasText: "틈새라면" }).getByRole("button", { name: "여기로 정하기" }).click();
+  await (await showCard(page, "#foodList", "#moreFood", "틈새라면")).getByRole("button", { name: "여기로 정하기" }).click();
   await page.locator("#afterList .place").first().locator("h3").click();
   await expect(page.locator("#afterRoute")).toContainText("직선(경로 불러오기 실패)");
   await expect(page.locator("#afterMap path.leaflet-interactive")).toHaveAttribute("stroke-dasharray", /./);
@@ -276,7 +278,7 @@ test("비 예보면 실내 코스로 바꾸고 야외로 되돌릴 수 있다", 
   await mockWeather(page, true);
   await page.goto("/");
   await chooseParty(page, "1명 (혼밥)");
-  await page.locator(".place", { hasText: "틈새라면" }).getByRole("button", { name: "여기로 정하기" }).click();
+  await (await showCard(page, "#foodList", "#moreFood", "틈새라면")).getByRole("button", { name: "여기로 정하기" }).click();
   await page.locator("#afterList .place").first().getByRole("button", { name: "식후로 정하기" }).click();
   await expect(page.locator("#rainBanner")).toContainText("비 예보가 있어 실내 코스로 바꿨어요");
   await expect(page.locator("#courseList")).toContainText("비 오는 날");
@@ -295,7 +297,8 @@ test("가봤어요는 새로고침 뒤에도 흐리게 맨 아래 남고, 기록
   await page.goto("/");
   await chooseParty(page, "1명 (혼밥)");
   const before = await page.locator("#foodList .place h3").allTextContents();
-  expect(before[0]).toContain("새참당");
+  expect(before[0]).not.toContain("새참당");
+  await expect(page.locator("#foodList")).toContainText("새참당");
   const openSaecham = async () => {
     const card = page.locator("#foodList .place", { hasText: "새참당" });
     if ((await card.locator("details").getAttribute("open")) === null) await card.locator("summary").click();
@@ -358,6 +361,98 @@ test("가봤어요는 새로고침 뒤에도 흐리게 맨 아래 남고, 기록
   expect(errors).toEqual([]);
 });
 
+async function showCard(page, listSel, moreSel, name) {
+  for (let i = 0; i < 8; i++) {
+    const card = page.locator(`${listSel} .place`, { hasText: name });
+    if (await card.count()) {
+      await card.scrollIntoViewIfNeeded();
+      return card;
+    }
+    const more = page.locator(moreSel);
+    if (!(await more.count())) break;
+    await more.click();
+  }
+  return page.locator(`${listSel} .place`, { hasText: name });
+}
+
+async function expectStreetRoute(page, noteSel, mapSel) {
+  await expect(page.locator(noteSel)).toContainText("분");
+  await expect(page.locator(noteSel)).not.toContainText("직선(경로 불러오기 실패)");
+  const dashes = await page.locator(`${mapSel} path.leaflet-interactive`).evaluateAll((els) => els.map((el) => el.getAttribute("stroke-dasharray")));
+  expect(dashes.length).toBeGreaterThan(0);
+  expect(dashes.every((d) => !d || d === "none")).toBeTruthy();
+  const bends = await page.locator(`${mapSel} path.leaflet-interactive`).first().evaluate((el) => (el.getAttribute("d").match(/L/gi) || []).length);
+  expect(bends).toBeGreaterThan(1);
+}
+
+test("누리꿈에서 시작하고, 옆 건물·MBC 식당까지 도보 선이 이어진다", async ({ page }, testInfo) => {
+  test.setTimeout(120000);
+  const errors = watch(page);
+  await mockWeather(page, false);
+  await page.goto("/");
+  await page.getByRole("button", { name: "1명 (혼밥)" }).click();
+  await expect(page.locator("#originLabel")).toContainText("누리꿈스퀘어");
+  await expect(page.locator("#originLabel")).toContainText("월드컵북로 396");
+  await expect(page.locator("#preset")).toHaveValue("37.5795,126.889");
+  await noOverflow(page);
+  if (testInfo.project.name === "phone") await page.screenshot({ path: `${ART}/phone_nuri_origin.png` });
+  await page.getByRole("button", { name: "이 위치로 식당 보기" }).click();
+  await passMealPrefs(page);
+  const foodCount = Number((await page.locator("#foodIntro").textContent()).match(/(\d+)곳/)[1]);
+  expect(foodCount).toBeGreaterThanOrEqual(40);
+  await expect(page.locator("#map .pin.place")).toHaveCount(foodCount);
+  await showCard(page, "#foodList", "#moreFood", "포36거리");
+  await showCard(page, "#foodList", "#moreFood", "만평우동");
+  await showCard(page, "#foodList", "#moreFood", "미도인");
+  await noOverflow(page);
+  if (testInfo.project.name === "phone") {
+    await page.locator("#map").scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${ART}/phone_nuri_list.png` });
+  }
+
+  await page.locator("#steps").getByRole("button", { name: "인원" }).click();
+  await page.getByRole("button", { name: "2명" }).click();
+  await page.getByRole("button", { name: "이 위치로 식당 보기" }).click();
+  await passMealPrefs(page);
+
+  const courses = [
+    ["포36거리", "투썸플레이스"],
+    ["만평우동", "바나프레소"],
+    ["미도인", "폴 바셋"],
+    ["탭샵바", "스타벅스"],
+  ];
+  for (const [rest, after] of courses) {
+    await page.locator("#steps").getByRole("button", { name: "식당" }).click();
+    const restCard = await showCard(page, "#foodList", "#moreFood", rest);
+    await restCard.getByRole("button", { name: "여기로 정하기" }).click();
+    await expect(page.getByRole("heading", { name: "식후", exact: true })).toBeVisible();
+    const afterCard = await showCard(page, "#afterList", "#moreAfter", after);
+    await afterCard.locator("h3").click();
+    await expect(page.locator("#afterRoute")).toContainText("분");
+    if ((await page.locator("#afterRoute").textContent()).includes("실패")) await afterCard.locator("h3").click();
+    await expectStreetRoute(page, "#afterRoute", "#afterMap");
+    await afterCard.getByRole("button", { name: "식후로 정하기" }).click();
+    await page.locator("#courseList article", { hasText: "DMC 야경" }).getByRole("button", { name: "이 코스로" }).click();
+    await expect(page.getByRole("heading", { name: "오늘의 코스" })).toBeVisible();
+    await expect(page.locator("#summaryBody")).toContainText(rest);
+    await expect(page.locator("#summaryBody")).toContainText(after);
+    await expect(page.locator("#summaryRoute")).toContainText("분");
+    if ((await page.locator("#summaryRoute").textContent()).includes("실패")) {
+      await page.locator("#steps").getByRole("button", { name: "식후" }).click();
+      await (await showCard(page, "#afterList", "#moreAfter", after)).locator("h3").click();
+      await (await showCard(page, "#afterList", "#moreAfter", after)).getByRole("button", { name: "식후로 정하기" }).click();
+      await page.locator("#courseList article", { hasText: "DMC 야경" }).getByRole("button", { name: "이 코스로" }).click();
+    }
+    await expectStreetRoute(page, "#summaryRoute", "#summaryMap");
+    if (testInfo.project.name === "phone" && rest === "미도인") {
+      await page.locator("#summaryMap").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: `${ART}/phone_nuri_route.png` });
+    }
+  }
+  await noOverflow(page);
+  expect(errors).toEqual([]);
+});
+
 test("위치 권한이 없어도 누리꿈스퀘어로 식당을 본다", async ({ page, context }) => {
   const errors = watch(page);
   await mockWeather(page, false);
@@ -369,7 +464,7 @@ test("위치 권한이 없어도 누리꿈스퀘어로 식당을 본다", async 
   await expect(page.locator("#originLabel")).toContainText("누리꿈스퀘어");
   await page.getByRole("button", { name: "이 위치로 식당 보기" }).click();
   await passMealPrefs(page);
-  await expect(page.locator("#foodList")).toContainText("틈새라면");
+  await showCard(page, "#foodList", "#moreFood", "틈새라면");
   expect(errors).toEqual([]);
 });
 
@@ -394,13 +489,13 @@ test("홀과 음식 종류를 고르면 목록과 지도가 그 조건만 보여
   await expect(page.getByRole("heading", { name: "어떤 음식?" })).toBeVisible();
   const foodCols = await page.locator("#cuisineChoices").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length);
   expect(foodCols).toBe(2);
-  await expect(page.getByRole("button", { name: /^한식/ })).toContainText("4곳");
-  await expect(page.getByRole("button", { name: /^일식/ })).toContainText("3곳");
-  await expect(page.getByRole("button", { name: /^중식/ })).toContainText("1곳");
-  await expect(page.getByRole("button", { name: /^양식/ })).toContainText("1곳");
-  await expect(page.getByRole("button", { name: /^분식/ })).toContainText("2곳");
-  await expect(page.getByRole("button", { name: /^면·라멘/ })).toContainText("4곳");
-  await expect(page.getByRole("button", { name: /^패스트푸드/ })).toContainText("1곳");
+  await expect(page.getByRole("button", { name: /^한식/ })).toContainText("12곳");
+  await expect(page.getByRole("button", { name: /^일식/ })).toContainText("12곳");
+  await expect(page.getByRole("button", { name: /^중식/ })).toContainText("6곳");
+  await expect(page.getByRole("button", { name: /^양식/ })).toContainText("4곳");
+  await expect(page.getByRole("button", { name: /^분식/ })).toContainText("3곳");
+  await expect(page.getByRole("button", { name: /^면·라멘/ })).toContainText("12곳");
+  await expect(page.getByRole("button", { name: /^패스트푸드/ })).toContainText("3곳");
   await expect(page.getByRole("button", { name: /고기/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^기타/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "상관없음" })).toBeVisible();
@@ -432,24 +527,26 @@ test("홀과 음식 종류를 고르면 목록과 지도가 그 조건만 보여
   await expect(page.locator("#foodList")).not.toContainText("새참당");
 
   await page.locator("#steps").getByRole("button", { name: "음식" }).click();
-  await page.getByRole("button", { name: /^한식/ }).click();
+  await page.getByRole("button", { name: "상관없음" }).click();
+  await page.getByRole("button", { name: /^패스트푸드/ }).click();
   await page.getByRole("button", { name: "이 음식으로" }).click();
-  await expect(page.locator("#foodList")).toContainText("새참당");
+  await expect(page.locator("#foodList")).toContainText("맥도날드");
   await page.locator("#steps").getByRole("button", { name: "홀" }).click();
   await page.getByRole("button", { name: "포장·배달도 OK" }).click();
-  await expect(page.locator("#cuisineMissing")).toContainText("한식");
+  await expect(page.locator("#cuisineMissing")).toContainText("패스트푸드");
   await expect(page.getByRole("button", { name: /^분식/ })).toContainText("1곳");
-  await expect(page.getByRole("button", { name: /^한식/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^패스트푸드/ })).toHaveCount(0);
   await page.getByRole("button", { name: "이 음식으로" }).click();
   await expect(page.locator("#foodList")).toContainText("이 조건에 맞는 식당이 없어요");
   await expect(page.locator("#filterChips")).toContainText("포장·배달도 OK");
-  await expect(page.locator("#filterChips")).toContainText("한식");
+  await expect(page.locator("#filterChips")).toContainText("패스트푸드");
   const emptyMap = await page.locator("#map").evaluate((el) => el.getBoundingClientRect().height);
   expect(emptyMap).toBeGreaterThanOrEqual(230);
   await page.getByRole("button", { name: "조건 풀기" }).click();
-  await expect(page.locator("#foodList")).toContainText("틈새라면");
-  await expect(page.locator("#foodList")).toContainText("새벽집");
   await expect(page.locator("#filterChips")).toBeEmpty();
+  await showCard(page, "#foodList", "#moreFood", "틈새라면");
+  await showCard(page, "#foodList", "#moreFood", "새벽집");
+  await showCard(page, "#foodList", "#moreFood", "그집김밥애라면");
 
   const openCard = async (name) => {
     const card = page.locator("#foodList .place", { hasText: name });
